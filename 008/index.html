@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CIRCUIT 008 · HEAVY IS THE HEAD</title>
-<meta name="claude:search" content="A phone-sized QR landing page for the CIRCUIT 008 cap drop by J INDUSTRY with ENYA MUSIC. It opens with a fifteen-second film of a black guitar, a plucked string, opal thread, a crown being embroidered and a cap on a rooftop at dusk, then asks Do you want a crown. Below are real brand photos from 2018 on, a twilight strip of names of artists recorded wearing the brand, slowly floating guitars with two official collaboration guitars shown large, a picker for three caps in two colours each with prices, and a sign-up form that takes a name and phone number without payment. Works like a one-page product drop.">
+<meta name="claude:search" content="A phone-sized QR landing page for the CIRCUIT 008 cap drop by J INDUSTRY with ENYA MUSIC. It opens with a 21-second film (film by SETA): a black guitar against a graffiti wall, warping strings, a sunset alley, the J-INDUSTRY crown sprayed on a wall, crown and smiley patches, ending on a gold crown and Do you want a crown? Below are real brand photos from 2018 on, a twilight strip of names of artists recorded wearing the brand, slowly floating guitars with two official collaboration guitars shown large, a picker for three caps in two colours each with prices, and a sign-up form that takes a name and phone number without payment. Works like a one-page product drop.">
 <meta name="theme-color" content="#060505">
 <meta name="description" content="CIRCUIT 008 · HEAVY IS THE HEAD — J INDUSTRY × ENYA MUSIC">
 <meta name="format-detection" content="telephone=no">
@@ -234,8 +234,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <div class="bar"><img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC"><span>10:22</span></div>
 <div class="mid"><p>CIRCUIT 008</p><p class="eyebrow">Heavy is the head · 17:00 개와 늑대의 시간</p></div>
 <div class="btns">
-<button class="cta" type="button" data-enter="1">소리 켜고 보기</button>
-<button class="ghost" type="button" data-enter="0">소리 없이 보기</button>
+<button class="cta" type="button" data-enter="0">영상 보기</button>
 <a class="skip" href="#crown" data-skip>바로 신청</a>
 </div>
 </div>
@@ -368,7 +367,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <script>
 {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw4DUFPMz1zczGL-5hlpK4xof4fid_6c0ZRrbOb4h298GqSqi1OZ7lPNVenwOu8YHn7DQ/exec'; // 신청을 저장할 주소(구글 앱스 스크립트 웹 앱 …/exec). 비어 있으면 저장하지 않고 안내만 함
-  var FILM = 'a/film.mp4'; // 오픈 영상 파일. 비우면 4초짜리 여는 화면만 보여 줌
+  var FILM = 'a/film-008.mp4', NOSOUND = true; // 오픈 영상: 확정본(FILM BY SETA, 12/12 지우 결정). 이 파일엔 소리가 없어 소리 버튼을 숨김. 예전 꼬부기 편집본 a/film.mp4는 그대로 둠
   var $ = function (q, r) { return (r || document).querySelector(q); }, $$ = function (q, r) { return (r || document).querySelectorAll(q); };
   var MODELS = {
     crown: { name: 'CROWN', price: 88000, colors: ['black', 'ivory'] },
@@ -517,7 +516,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 
   // ───────── 들어가는 문 · 오픈 영상 ─────────
   // 영상 위에 얹는 것(영상 파일에는 글자·기록 사진이 없음): 로고, 진짜 기록 사진 깜빡임, 끝 문장. 시간은 영상 초
-  var CUE = { lock: [0.45, 2.35], flash: [5.5, 8.4], end: 11.4 };
+  var CUE = { lock: [-1, -1], flash: [-1, -1], end: 1e9 }; // 확정본 영상에는 우리 겹침(로고·사진 깜빡임·이름·끝 문구)을 올리지 않음
   var FLASH = ['f-eva', 'f-eva', 'h010', 'h009', 'h103', 'h152', 'h148', 'h117'], NONAME = { 'f-eva': 1 }; // 맨 앞 두 칸은 ENYA × EVANGELION 기타(이름 없이). 이름이 같이 뜨므로 사람이 찍힌 사진(h130 · h140 · h016)은 여기서 뺌 // 이름이 같이 뜨므로 사람이 찍힌 사진(h130)은 여기서 뺌: 사진 속 사람이 그 이름으로 보이면 안 됨
   // 기록 사진 한 장마다 입었던 이름 넷. 이름은 「입던 것들」 구간의 목록 한 곳에서 가져옴
   var WORN = [].map.call($$('#worn .sr li'), function (li) { return '<span><i>' + (li.dataset.g || '') + '</i><b>' + li.dataset.n + '</b></span>'; }), PER = Math.ceil(WORN.length / FLASH.filter(function (n) { return !NONAME[n]; }).length);
@@ -547,13 +546,13 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
     if (FILM) {
       var v = $('video', film);
       if (!v) {
-        v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = 'a/poster.webp'; v.src = FILM;
+        v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = 'a/poster-008.webp'; v.src = FILM;
         $('.frame', film).insertBefore(v, $('.frame', film).firstChild); v.addEventListener('ended', endFilm); v.addEventListener('error', endFilm);
         FLASH.forEach(function (n) { new Image().src = 'a/' + n + '.webp'; });
       }
       $('.still', film).hidden = true; film.classList.add('v');
       v.muted = !sound; try { v.currentTime = 0; } catch (e) {}
-      $('.flash', film).dataset.i = ''; snd.hidden = false; sndLabel();
+      $('.flash', film).dataset.i = ''; snd.hidden = NOSOUND; sndLabel();
       var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; sndLabel(); var q = v.play(); if (q && q.catch) q.catch(endFilm); });
       raf = requestAnimationFrame(tick);
       return;
