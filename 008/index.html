@@ -178,6 +178,11 @@ form[hidden],.done[hidden],.prev[hidden]{display:none}
 .msg{min-height:1.25rem;font-size:.875rem;font-weight:600;color:var(--signal)}
 .done{display:flex;flex-direction:column;gap:.75rem;padding:1.25rem;border:1px solid var(--line);background:var(--ink)}
 .done p:first-child{font-weight:700;font-size:1.125rem}
+.pay{display:flex;flex-direction:column;gap:.4rem;padding:.875rem 0;border-block:1px solid var(--line)}
+.pay p{margin:0}
+.pay .amt{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--signal)}
+.pay .acct{font-family:var(--display);font-weight:700;font-size:1.0625rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.pay .copy{align-self:flex-start;min-height:2.5rem;padding:0 1rem;font-size:.8125rem}
 footer{padding:1.5rem var(--pad) 2.5rem;display:flex;flex-direction:column;gap:.75rem;background:var(--coal);border-top:1px solid var(--line)}
 footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 
@@ -335,7 +340,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <div class="row"><h2 data-out="model">CROWN</h2><span class="price" data-out="price">88,000원</span></div>
 <div class="colors" role="group" aria-label="색"><button type="button" data-slot="0" aria-pressed="true">블랙</button><button type="button" data-slot="1" aria-pressed="false">아이보리</button></div>
 <a class="cta" href="#apply">신청하기</a>
-<p class="info">지금은 신청만 받아요. 결제는 나중에 따로 안내해요.</p>
+<p class="info">계좌이체로 선주문 받아요. CROWN · SMILEY는 각 88개 한정.</p>
 </div>
 </section>
 
@@ -348,12 +353,12 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <div class="f"><label for="n">이름</label><input id="n" name="name" autocomplete="name" enterkeyhint="next" required maxlength="40"></div>
 <div class="f"><label for="p">휴대폰 번호</label><input id="p" name="phone" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="done" required maxlength="20" placeholder="010-0000-0000"></div>
 <label class="all"><input id="c-all" type="checkbox" name="all"><span>아래 두 가지에 모두 동의해요</span></label>
-<label class="ok"><input id="c-agreed" type="checkbox" name="agreed" required><span>[필수] 개인정보 수집·이용<small>스튜디오미모사가 신청 확인과 구매 안내 연락에 쓰려고 이름, 휴대폰 번호, 고른 디자인·색상·수량을 받아요. 2027년 1월 23일까지 보관하고 바로 지워요. 동의하지 않아도 되지만, 그러면 온라인 신청을 받을 수 없어요.</small></span></label>
+<label class="ok"><input id="c-agreed" type="checkbox" name="agreed" required><span>[필수] 개인정보 수집·이용<small>스튜디오미모사가 주문·입금 확인과 수령 안내 연락에 쓰려고 이름, 휴대폰 번호, 고른 디자인·색상·수량을 받아요. 2027년 1월 23일까지 보관하고 바로 지워요. 동의하지 않아도 되지만, 그러면 온라인 신청을 받을 수 없어요.</small></span></label>
 <label class="ok"><input id="c-xfer" type="checkbox" name="xfer" required><span>[필수] 개인정보 국외 이전<small>신청 내역은 Google LLC(googlekrsupport@google.com)의 Google Sheets에 보관해요. 신청하는 즉시 암호화된 통신으로 미국 등 Google 데이터 센터가 있는 나라로 전송돼요. 항목과 보관 기간은 위와 같고, 신청 내역을 저장하고 관리하는 데만 써요. 동의하지 않아도 되지만, 그러면 온라인 신청을 받을 수 없어요.</small></span></label>
 <p class="msg" role="alert"></p>
-<button class="cta" type="submit">결제 없이 신청하기</button>
+<button class="cta" type="submit">신청하고 입금 안내 받기</button>
 </form>
-<div class="done" hidden tabindex="-1"><p>신청이 접수됐어요.</p><p class="got" data-out="got"></p><p class="info">지금 결제된 금액은 없어요. 구매 방법은 남겨 주신 번호로 따로 알려 드릴게요.</p><button class="ghost" type="button" data-more>다른 모자도 신청하기</button></div>
+<div class="done" hidden tabindex="-1"><p>신청이 접수됐어요.</p><p class="got" data-out="got"></p><div class="pay" data-out="pay"></div><button class="ghost" type="button" data-more>다른 모자도 신청하기</button></div>
 </section>
 <footer>
 <img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC">
@@ -459,9 +464,18 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
     if (key !== lastKey) { rid = newId(); lastKey = key; } // 같은 내용을 다시 보내면 같은 번호 → 서버가 한 번만 저장
     busy = true; send.disabled = true; send.textContent = '보내는 중';
     var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
-    fetch(ENDPOINT, { method: 'POST', signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ id: rid, model: pick.model, color: pick.color, qty: pick.qty, price: m.price, name: nm.value.trim(), phone: ph.value, agreed: true, xfer: true, at: new Date().toISOString(), v: '7.4' }) })
+    fetch(ENDPOINT, { method: 'POST', signal: ctl ? ctl.signal : undefined, body: JSON.stringify({ id: rid, model: pick.model, color: pick.color, qty: pick.qty, price: m.price, name: nm.value.trim(), phone: ph.value, agreed: true, xfer: true, at: new Date().toISOString(), v: '7.5' }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (r) { if (!r || r.ok !== true) throw 0; clearTimeout(timer); saved(); })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r && r.ok === true) return saved(r);
+        if (r && r.soldout) {
+          busy = false; send.disabled = false; send.textContent = SEND;
+          msg.textContent = r.left > 0 ? MODELS[pick.model].name + '는 이제 ' + r.left + '개 남았어요. 수량을 줄여 주세요.' : MODELS[pick.model].name + '는 준비한 수량이 모두 찼어요.';
+          return;
+        }
+        throw 0;
+      })
       .catch(function () { clearTimeout(timer); busy = false; send.disabled = false; send.textContent = SEND; msg.textContent = '아직 접수되지 않았어요. 적은 내용은 그대로 있으니 잠시 뒤에 다시 눌러 주세요.'; });
   });
   function prev() {
@@ -470,8 +484,23 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
       if (L.length) { p.textContent = '이 기기에서 신청한 것: ' + L.map(function (x) { return x.t; }).join(' / '); p.hidden = false; }
     } catch (e) {}
   }
-  function saved() {
+  function saved(r) {
     var line = MODELS[pick.model].name + ' ' + NAMES[pick.color] + ' · ' + pick.qty + '개';
+    var who = nm.value.trim(), amt = (r && r.amount) || MODELS[pick.model].price * pick.qty, pay = $('[data-out=pay]');
+    pay.textContent = '';
+    var add = function (t, c) { var e = document.createElement('p'); if (c) e.className = c; e.textContent = t; pay.appendChild(e); return e; };
+    add('입금하실 금액 ' + won(amt), 'amt');
+    if (r && r.bank) {
+      add(r.bank.name + ' ' + r.bank.number + (r.bank.holder ? ' · 예금주 ' + r.bank.holder : ''), 'acct');
+      var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'ghost copy'; cp.textContent = '계좌번호 복사';
+      cp.addEventListener('click', function () { try { navigator.clipboard.writeText(r.bank.number.replace(/[^0-9-]/g, '')).then(function () { cp.textContent = '복사했어요'; }); } catch (e) {} });
+      pay.appendChild(cp);
+    } else {
+      add('입금 계좌는 남겨 주신 번호로 바로 보내 드려요.', 'info');
+    }
+    add('입금자명은 신청하신 이름(' + who + ')으로 보내 주세요.', 'info');
+    if (r && r.due) add('입금 기한 · ' + r.due, 'info');
+    add('입금이 확인되면 남겨 주신 번호로 알려 드려요.', 'info');
     busy = false; rid = ''; lastKey = '';
     try { var L = JSON.parse(localStorage.getItem('c008') || '[]'); L.push({ t: line, d: Date.now() }); localStorage.setItem('c008', JSON.stringify(L.slice(-6))); } catch (e) {}
     form.hidden = true; $('[data-out=pick]').hidden = true; $('.prev').hidden = true;
