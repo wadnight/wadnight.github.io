@@ -62,9 +62,9 @@ a{color:inherit}
 .bar img{height:.8125rem;width:auto}
 .bar span{font-family:var(--display);font-weight:600;font-size:.6875rem;letter-spacing:.14em;color:var(--signal);font-variant-numeric:tabular-nums}
 
-/* 첫 화면: 영상 마지막 장면(해 질 녘 옥상의 모자)이 그대로 배경 */
+/* 첫 화면: CROWN 블랙 착용 룩북 컷이 배경 (12/12 17:3x 지우 "첫 모자 사진 별로" → 교체, 이전 a/hero.webp 보관) */
 #open{position:relative;min-height:min(100svh,46rem);display:flex;flex-direction:column;background:var(--ink);overflow:hidden}
-#open .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:breathe 16s ease-in-out infinite alternate}
+#open .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:breathe 16s ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
 #open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,5,.72) 0%,rgba(6,5,5,0) 16%,rgba(6,5,5,0) 52%,rgba(6,5,5,.86) 78%,var(--ink) 100%);pointer-events:none}
 #open>*:not(.bg){position:relative;z-index:1}
@@ -262,7 +262,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 </div>
 <main>
 <section id="open">
-<img class="bg" src="a/hero.webp" width="1080" height="1920" alt="해 질 녘 옥상 난간 위에 놓인 검은 CROWN 모자. 뒤로 도시 불빛이 번진다">
+<img class="bg" src="a/hero-look.webp" width="959" height="1232" alt="고가도로 밑 밤거리에서 CROWN 블랙 모자를 쓴 남자. 가죽 재킷, 플래시 사진">
 <div class="bar"><img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC"><span>10:22</span></div>
 <hr class="hair">
 <div class="gap"></div>
@@ -341,7 +341,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 </header>
 <div class="models" role="group" aria-label="모자"><button type="button" data-model="crown" aria-pressed="true">CROWN</button><button type="button" data-model="smiley" aria-pressed="false">SMILEY</button><button type="button" data-model="note" aria-pressed="false">NOTE</button><button type="button" data-model="grip" aria-pressed="false">GRIPTOK</button></div>
 <div class="stage">
-<img class="mood" src="a/cap-crown-black.webp" width="880" height="1100" alt="해 질 녘 옥상 난간 위에 놓인 CROWN 블랙 모자">
+<img class="mood" src="a/cap-crown-black.webp" width="880" height="1100" alt="CROWN 블랙 모자를 쓴 모델, 밤거리 플래시 룩북">
 <img class="spec" src="a/sheet-crown-black.webp" width="700" height="700" alt="CROWN 블랙 확정 시안. 오른쪽 아래 작은 사진은 뒷모습" hidden>
 </div>
 <div class="views" role="group" aria-label="사진 종류"><button type="button" data-view="mood" aria-pressed="true">사진</button><button type="button" data-view="spec" aria-pressed="false">확정 시안 · 뒷모습</button></div>
@@ -406,7 +406,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
       b.setAttribute('aria-pressed', String(c === pick.color));
     });
     var key = pick.model + '-' + pick.color, mood = $('.stage .mood'), spec = $('.stage .spec'), label = m.name + ' ' + NAMES[pick.color];
-    if (mood.getAttribute('src') !== 'a/cap-' + key + '.webp') { mood.src = 'a/cap-' + key + '.webp'; mood.alt = pick.model === 'grip' ? '해 질 녘 옥상 난간 위의 CROWN · SMILEY 그립톡' : '해 질 녘 옥상 난간 위에 놓인 ' + label + ' 모자'; }
+    if (mood.getAttribute('src') !== 'a/cap-' + key + '.webp') { mood.src = 'a/cap-' + key + '.webp'; mood.alt = pick.model === 'grip' ? '해 질 녘 옥상 난간 위의 CROWN · SMILEY 그립톡' : label + ' 모자를 쓴 모델, 밤거리 플래시 룩북'; }
     if (spec.getAttribute('src') !== 'a/sheet-' + key + '.webp') { spec.src = 'a/sheet-' + key + '.webp'; spec.alt = label + ' 확정 시안. 오른쪽 아래 작은 사진은 뒷모습'; }
     mood.hidden = view !== 'mood'; spec.hidden = view !== 'spec';
     $$('.views button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
