@@ -368,7 +368,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <script>
 {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw4DUFPMz1zczGL-5hlpK4xof4fid_6c0ZRrbOb4h298GqSqi1OZ7lPNVenwOu8YHn7DQ/exec'; // 신청을 저장할 주소(구글 앱스 스크립트 웹 앱 …/exec). 비어 있으면 저장하지 않고 안내만 함
-  var FILM = 'a/film.mp4', NOSOUND = false; // 오픈 영상: 우리 편집본(12/12 13:44 지우 "우리 걸로"). SETA 영상 a/film-008.mp4는 파일만 남겨 둠
+  var FILM = 'a/film-enya.mp4', NOSOUND = false; // 12/12 16:3x ENYA 요청으로 기타 비중 늘린 편집본(같은 음악·같은 길이). 이전 편집본 a/film.mp4 보관 // 오픈 영상: 우리 편집본(12/12 13:44 지우 "우리 걸로"). SETA 영상 a/film-008.mp4는 파일만 남겨 둠
   var $ = function (q, r) { return (r || document).querySelector(q); }, $$ = function (q, r) { return (r || document).querySelectorAll(q); };
   var MODELS = {
     crown: { name: 'CROWN', price: 88000, colors: ['black', 'ivory'] },
@@ -517,8 +517,8 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 
   // ───────── 들어가는 문 · 오픈 영상 ─────────
   // 영상 위에 얹는 것(영상 파일에는 글자·기록 사진이 없음): 로고, 진짜 기록 사진 깜빡임, 끝 문장. 시간은 영상 초
-  var CUE = { lock: [0.45, 2.35], flash: [5.5, 8.4], end: 11.4 };
-  var FLASH = ['f-eva', 'f-eva', 'h010', 'h009', 'h103', 'h152', 'h148', 'h117'], NONAME = { 'f-eva': 1 }; // 맨 앞 두 칸은 ENYA × EVANGELION 기타(이름 없이). 이름이 같이 뜨므로 사람이 찍힌 사진(h130 · h140 · h016)은 여기서 뺌 // 이름이 같이 뜨므로 사람이 찍힌 사진(h130)은 여기서 뺌: 사진 속 사람이 그 이름으로 보이면 안 됨
+  var CUE = { lock: [0.45, 4.3], flash: [5.5, 8.3], end: 11.4 };
+  var FLASH = ['g-spot', 'h010', 'f-eva', 'h009', 'g-neck', 'h103', 'g-led', 'h152', 'g-sun', 'h148'], NONAME = { 'f-eva': 1, 'g-spot': 1, 'g-neck': 1, 'g-led': 1, 'g-sun': 1 }; // g-* = ENYA 기타 실사 컷(12/12 ENYA 요청) // 맨 앞 두 칸은 ENYA × EVANGELION 기타(이름 없이). 이름이 같이 뜨므로 사람이 찍힌 사진(h130 · h140 · h016)은 여기서 뺌 // 이름이 같이 뜨므로 사람이 찍힌 사진(h130)은 여기서 뺌: 사진 속 사람이 그 이름으로 보이면 안 됨
   // 기록 사진 한 장마다 입었던 이름 넷. 이름은 「입던 것들」 구간의 목록 한 곳에서 가져옴
   var WORN = [].map.call($$('#worn .sr li'), function (li) { return '<span><i>' + (li.dataset.g || '') + '</i><b>' + li.dataset.n + '</b></span>'; }), PER = Math.ceil(WORN.length / FLASH.filter(function (n) { return !NONAME[n]; }).length);
   var SLOT = (function () { var k = 0; return FLASH.map(function (n) { if (NONAME[n]) return ''; var h = WORN.slice(k * PER, k * PER + PER).join(''); k++; return h; }); })();
@@ -547,7 +547,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
     if (FILM) {
       var v = $('video', film);
       if (!v) {
-        v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = 'a/poster.webp'; v.src = FILM;
+        v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = 'a/poster-enya.webp'; v.src = FILM;
         $('.frame', film).insertBefore(v, $('.frame', film).firstChild); v.addEventListener('ended', endFilm); v.addEventListener('error', endFilm);
         FLASH.forEach(function (n) { new Image().src = 'a/' + n + '.webp'; });
       }
