@@ -372,6 +372,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
   };
   var NAMES = { black: '블랙', ivory: '아이보리', white: '화이트' };
   var pick = { model: 'crown', color: 'black', qty: 1 }, view = 'mood';
+  try { var Q = new URLSearchParams(location.search), qm = Q.get('m'), qc = Q.get('c'); if (Object.prototype.hasOwnProperty.call(MODELS, qm)) { pick.model = qm; if (MODELS[qm].colors.indexOf(qc) >= 0) pick.color = qc; } } catch (e) {} // 메인 사이트 SHOP에서 고른 모자로 시작
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
   var form = $('form'), msg = $('.msg'), send = form.querySelector('[type=submit]'), doneBox = $('.done'), head = $('#apply > h2'), SEND = send.textContent;
   var root = document.documentElement;
