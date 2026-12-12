@@ -526,7 +526,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
       cp.addEventListener('click', function () { try { navigator.clipboard.writeText(r.bank.number.replace(/[^0-9-]/g, '')).then(function () { cp.textContent = '복사했어요'; }); } catch (e) {} });
       pay.appendChild(cp);
     } else {
-      add('입금 계좌는 남겨 주신 번호로 바로 보내 드려요.', 'info');
+      add('입금 계좌는 오늘 안에 남겨 주신 번호로 문자로 보내 드려요.', 'info');
     }
     add('입금자명은 신청하신 이름(' + who + ')으로 보내 주세요.', 'info');
     if (r && r.due) add('입금 기한 · ' + r.due, 'info');
