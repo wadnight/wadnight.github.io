@@ -158,6 +158,19 @@ a{color:inherit}
 .thumbs img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;outline:1px solid var(--line);outline-offset:-1px;opacity:.62}
 .thumbs button[aria-pressed=true]{color:var(--paper)}
 .thumbs button[aria-pressed=true] img{opacity:1;outline:2px solid var(--paper);outline-offset:-2px}
+.thumbs.six{grid-template-columns:repeat(6,1fr)}
+/* 360도 돌려 보기 (12/13). 위는 정사각 사진, 아래는 돌리는 막대. 터치로 옆으로 넘기는 동작과 겹치지 않게 막대로만 돌린다 */
+.shots .spin{flex:0 0 100%;width:100%;height:100%;display:flex;flex-direction:column;background:#060505;scroll-snap-align:center;scroll-snap-stop:always}
+.shots .spin img{flex:none;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:none;scroll-snap-stop:normal;-webkit-user-select:none;user-select:none}
+@media (hover:hover){.shots .spin img{cursor:ew-resize}}
+.spin .ctl{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:0 1.25rem}
+.spin input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:2.75rem;margin:0;background:none;touch-action:none;cursor:ew-resize}
+.spin input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(243,239,231,.28)}
+.spin input[type=range]::-moz-range-track{height:2px;background:rgba(243,239,231,.28)}
+.spin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1.5rem;height:1.5rem;margin-top:calc(-.75rem + 1px);border:0;border-radius:50%;background:#F36229}
+.spin input[type=range]::-moz-range-thumb{width:1.5rem;height:1.5rem;border:0;border-radius:50%;background:#F36229}
+.spin input[type=range]:focus-visible{outline:2px solid #F3EFE7;outline-offset:2px}
+.spin .hint{display:flex;justify-content:space-between;margin:0;font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9C958B;line-height:1.2;font-variant-numeric:tabular-nums}
 .mockn{padding:.5rem var(--pad) 0}
 .fold{border-top:1px solid var(--line)}
 .fold details{border-bottom:1px solid var(--line)}
@@ -355,7 +368,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <div class="models" role="group" aria-label="모자"><button type="button" data-model="crown" aria-pressed="true">CROWN</button><button type="button" data-model="smiley" aria-pressed="false">SMILEY</button><button type="button" data-model="note" aria-pressed="false">NOTE</button><button type="button" data-model="grip" aria-pressed="false">GRIPTOK</button></div>
 <div class="stage">
 <div class="shots" tabindex="0" role="group" aria-label="사진. 옆으로 넘겨 보기"><img src="a/d-front-crown-black.webp" width="880" height="1100" alt="CROWN 블랙 모자 시안, 앞모습. 오른쪽 아래 작은 사진은 뒷모습"></div>
-<span class="mock">시안</span><span class="cnt" aria-hidden="true">1 / 5</span>
+<span class="mock">시안</span><span class="cnt" aria-hidden="true">1 / 6</span>
 <button class="sn pv" type="button" aria-label="이전 사진" disabled>‹</button><button class="sn nx" type="button" aria-label="다음 사진">›</button>
 </div>
 <div class="thumbs" role="group" aria-label="사진 고르기"></div>
@@ -394,7 +407,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <footer>
 <img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC">
 <p class="info">Contact: Instagram @stu_mimosa</p>
-<p class="info"><a href="/">Store</a> / <a href="/archive/">Archive</a></p>
+<p class="info"><a href="/">Store</a> / <a href="/archive/">Archive</a> / <a href="/lookbook/">Lookbook</a></p>
 </footer>
 </main>
 <script>
@@ -427,13 +440,42 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
     var note = pick.model === 'note';
     return [
       ['d-front-' + key, '앞', label + ' 모자 시안, 앞모습. 오른쪽 아래 작은 사진은 뒷모습'],
+      ['spin', '360°', label + ' 모자 시안, 한 바퀴 돌려 보기'],
       ['cap-' + key, '착용', label + ' 모자를 쓴 모델, 밤거리 플래시 룩북'],
       [note ? 'd-emb-note' : 'd-emb-' + key, note ? '패치' : '자수', note ? '왕관을 쓴 음표 패치 시안, 가까이' : label + ' 모자 앞 자수 시안, 가까이'],
       ['d-back-' + key, note ? '뒤' : '뒤 · 버클', label + ' 모자 시안, 뒷모습' + (note ? '' : '. 왕관을 새긴 버클')],
       [note ? 'd-pack-pouch' : 'd-pack-box', '패키지', note ? 'PVC 파우치에 담긴 NOTE 모자' : 'J INDUSTRY 홀로그램 박스']
     ];
   }
+  // 360도: 시안 그림으로 만든 한 바퀴 48장 (a/spin/<모자>-00..47.webp). 그 칸에 처음 들어오면 받아 두고 한 바퀴 돈다
+  function spinEl(key, alt) {
+    var N = 48, box = document.createElement('div'), im = document.createElement('img'), ctl = document.createElement('div'), r = document.createElement('input'), hint = document.createElement('p');
+    var url = function (n) { return 'a/spin/' + key + '-' + (n < 10 ? '0' : '') + n + '.webp'; };
+    var cache = [], loaded = 0, played = 0, user = 0, sx = null, s0 = 0;
+    function load() { if (loaded) return; loaded = 1; for (var n = 0; n < N; n++) { cache[n] = new Image(); cache[n].src = url(n); } }
+    function set(n) { n = ((n % N) + N) % N; r.value = n; im.src = url(n); hint.lastChild.textContent = Math.round(n * 360 / N) + '°'; }
+    box.className = 'spin'; im.alt = alt; im.width = 640; im.height = 640; im.decoding = 'async'; im.loading = 'lazy'; im.draggable = false; im.src = url(0);
+    r.type = 'range'; r.min = 0; r.max = N - 1; r.step = 1; r.value = 0; r.setAttribute('aria-label', '모자 돌려 보기');
+    hint.className = 'hint'; hint.appendChild(document.createElement('span')).textContent = 'Drag to rotate'; hint.appendChild(document.createElement('span')).textContent = '0°';
+    r.addEventListener('input', function () { user = 1; load(); set(+r.value); });
+    r.addEventListener('pointerdown', function () { user = 1; load(); });
+    r.addEventListener('focus', load);
+    im.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; user = 1; load(); sx = e.clientX; s0 = +r.value; try { im.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+    im.addEventListener('pointermove', function (e) { if (sx !== null) set(s0 + Math.round((e.clientX - sx) / 7)); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { im.addEventListener(t, function () { sx = null; }); });
+    box._enter = function () {
+      load(); if (played || user || reduce) return; played = 1;
+      var tries = 0, t0 = null;
+      (function wait() {
+        if (!cache.every(function (c) { return c.complete; }) && ++tries < 40) return setTimeout(wait, 100);
+        requestAnimationFrame(function step(t) { if (user) return; if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / 2800), q = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); set(Math.round(q * N)); if (p < 1) requestAnimationFrame(step); });
+      })();
+    };
+    ctl.className = 'ctl'; ctl.appendChild(r); ctl.appendChild(hint); box.appendChild(im); box.appendChild(ctl);
+    return box;
+  }
   function markShot(i) {
+    var cur = shotsBox.children[i]; if (cur && cur._enter) cur._enter();
     shotI = i; $('.stage .cnt').textContent = (i + 1) + ' / ' + SHOTS.length;
     [].forEach.call(thumbs.children, function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
     $('.stage .pv').disabled = i === 0; $('.stage .nx').disabled = i === SHOTS.length - 1;
@@ -459,12 +501,15 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
     var key = pick.model + '-' + pick.color, label = m.name + ' ' + NAMES[pick.color];
     if (shotsBox.dataset.k !== key) {
       shotsBox.dataset.k = key; shotsBox.textContent = ''; thumbs.textContent = ''; SHOTS = shotsOf(key, label);
+      thumbs.classList.toggle('six', SHOTS.length > 5);
       SHOTS.forEach(function (s, i) {
-        var im = document.createElement('img'); im.alt = s[2]; im.width = 880; im.height = 1100; im.decoding = 'async'; if (i) im.loading = 'lazy'; im.src = 'a/' + s[0] + '.webp';
+        var spin = s[0] === 'spin', src = spin ? 'a/spin/' + key + '-00.webp' : 'a/' + s[0] + '.webp', im;
+        if (spin) im = spinEl(key, s[2]);
+        else { im = document.createElement('img'); im.alt = s[2]; im.width = 880; im.height = 1100; im.decoding = 'async'; if (i) im.loading = 'lazy'; im.src = src; }
         shotsBox.appendChild(im);
         var b = document.createElement('button'), t = document.createElement('img'), sp = document.createElement('span');
         b.type = 'button'; b.setAttribute('aria-label', s[1] + ' 사진 보기');
-        t.alt = ''; t.width = 88; t.height = 88; t.loading = 'lazy'; t.decoding = 'async'; t.src = 'a/' + s[0] + '.webp'; sp.textContent = s[1];
+        t.alt = ''; t.width = 88; t.height = 88; t.loading = 'lazy'; t.decoding = 'async'; t.src = src; sp.textContent = s[1];
         b.appendChild(t); b.appendChild(sp); b.addEventListener('click', function () { goShot(i); }); thumbs.appendChild(b);
       });
       shotLock = Date.now() + 300; shotsBox.scrollLeft = 0; markShot(0);

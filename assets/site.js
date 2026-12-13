@@ -32,9 +32,10 @@
   if(!grid)return; /* 홈이 아닌 쪽은 검색어를 홈으로 보낸다 (form action) */
 
   /* 홈: 분류, 검색, 보기 크기 */
-  var cards=$$('.card',grid),cats=$$('.cat'),empty=$('#empty'),qn=$('#qn'),cnt=$('#cnt'),cat='all',q='';
+  var cards=$$('.card',grid),cats=$$('.cat'),empty=$('#empty'),qn=$('#qn'),cnt=$('#cnt'),feat=$('.feat',grid),cat='all',q='';
   function apply(){
     var n=0;
+    if(feat)feat.hidden=cat!=='all'||!!q; /* 룩북 칸은 전체 보기에서만 */
     cards.forEach(function(c){
       var ok=(cat==='all'||(cat==='new'?c.dataset.new==='1':cat==='arc'?c.dataset.new==='0':c.dataset.cat===cat))&&(!q||c.dataset.q.indexOf(q)>-1);
       c.hidden=!ok;if(ok)n++;
