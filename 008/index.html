@@ -17,7 +17,7 @@
 <link rel="icon" href="a/icon.png">
 <link rel="apple-touch-icon" href="a/icon.png">
 <link rel="preload" href="a/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/hero.webp" as="image">
+<link rel="preload" href="a/hero-look.webp" as="image">
 <style>
 @font-face{font-family:'Archivo008';src:url(a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 /* 검은 방에 빛 하나: 검정 바탕, 진짜 자수 왕관과 진짜 기록 사진이 주인공. 주황은 누를 곳에만, 오팔은 가는 선에만. 한 줄 세로 흐름. */
@@ -141,13 +141,35 @@ a{color:inherit}
 .models{display:flex;margin:0 var(--pad);border-bottom:1px solid var(--line)}
 .models button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.875rem 0;font-family:var(--display);font-stretch:108%;font-weight:700;font-size:.8125rem;letter-spacing:.14em;color:var(--dim)}
 .models button[aria-pressed=true]{color:var(--paper);border-bottom-color:var(--signal)}
-.stage{margin:1.25rem var(--pad) 0;aspect-ratio:4/5;background:var(--coal);position:relative;overflow:hidden}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage img.spec{object-fit:contain;background:#DCD6D2}
-.stage img[hidden]{display:none}
-.views{display:flex;gap:1rem;padding:.625rem var(--pad) 0}
-.views button{background:none;border:0;padding:.375rem 0;font-size:.8125rem;font-weight:600;color:var(--dim);border-bottom:1px solid transparent}
-.views button[aria-pressed=true]{color:var(--paper);border-bottom-color:var(--paper)}
+.stage{margin:1.25rem var(--pad) 0;aspect-ratio:4/5;background:#DCD6D2;position:relative;overflow:hidden}
+.shots{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
+.stage .mock,.stage .cnt{position:absolute;top:.625rem;padding:.25rem .5rem;background:rgba(6,5,5,.72);color:var(--paper);font-size:.6875rem;font-weight:700;line-height:1.2;pointer-events:none}
+.stage .mock{left:.625rem}
+.stage .cnt{right:.625rem;font-variant-numeric:tabular-nums}
+.stage .sn{position:absolute;top:50%;width:2.75rem;height:2.75rem;margin-top:-1.375rem;border:0;background:rgba(6,5,5,.5);font-size:1.125rem;line-height:1}
+.stage .sn.pv{left:0}
+.stage .sn.nx{right:0}
+.stage .sn[disabled]{opacity:.25}
+@media (hover:none){.stage .sn{display:none}}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:.375rem;padding:.5rem var(--pad) 0}
+.thumbs button{display:flex;flex-direction:column;gap:.25rem;padding:0;border:0;background:none;color:var(--dim);font-size:.6875rem;font-weight:600;line-height:1.3;text-align:center;min-width:0}
+.thumbs img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;outline:1px solid var(--line);outline-offset:-1px;opacity:.62}
+.thumbs button[aria-pressed=true]{color:var(--paper)}
+.thumbs button[aria-pressed=true] img{opacity:1;outline:2px solid var(--paper);outline-offset:-2px}
+.mockn{padding:.5rem var(--pad) 0}
+.fold{border-top:1px solid var(--line)}
+.fold details{border-bottom:1px solid var(--line)}
+.fold summary{display:flex;align-items:center;justify-content:space-between;min-height:3rem;font-weight:600;font-size:.9375rem;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";font-family:var(--display);font-weight:500;font-size:1.25rem;color:var(--dim)}
+.fold details[open] summary::after{content:"\2212"}
+.fold details>div{display:flex;flex-direction:column;gap:.25rem;padding:0 0 .875rem;font-size:.875rem}
+.terms{margin:0;display:flex;flex-direction:column;gap:.25rem;font-size:.8125rem;color:var(--dim)}
+.terms div{display:flex;gap:.75rem}
+.terms dt{flex:0 0 2.25rem;font-weight:700;color:var(--paper)}
+.terms dd{margin:0}
 .buy{padding:1.25rem var(--pad) 0;display:flex;flex-direction:column;gap:.875rem}
 .buy .row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
 .buy h2{font-size:2.5rem}
@@ -346,15 +368,21 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 </header>
 <div class="models" role="group" aria-label="모자"><button type="button" data-model="crown" aria-pressed="true">CROWN</button><button type="button" data-model="smiley" aria-pressed="false">SMILEY</button><button type="button" data-model="note" aria-pressed="false">NOTE</button><button type="button" data-model="grip" aria-pressed="false">GRIPTOK</button></div>
 <div class="stage">
-<img class="mood" src="a/cap-crown-black.webp" width="880" height="1100" alt="CROWN 블랙 모자를 쓴 모델, 밤거리 플래시 룩북">
-<img class="spec" src="a/sheet-crown-black.webp" width="700" height="700" alt="CROWN 블랙 확정 시안. 오른쪽 아래 작은 사진은 뒷모습" hidden>
+<div class="shots" tabindex="0" role="group" aria-label="사진. 옆으로 넘겨 보기"><img src="a/d-front-crown-black.webp" width="880" height="1100" alt="CROWN 블랙 모자 시안, 앞모습. 오른쪽 아래 작은 사진은 뒷모습"></div>
+<span class="mock">시안</span><span class="cnt" aria-hidden="true">1 / 5</span>
+<button class="sn pv" type="button" aria-label="이전 사진" disabled>‹</button><button class="sn nx" type="button" aria-label="다음 사진">›</button>
 </div>
-<div class="views" role="group" aria-label="사진 종류"><button type="button" data-view="mood" aria-pressed="true">사진</button><button type="button" data-view="spec" aria-pressed="false">확정 시안 · 뒷모습</button></div>
+<div class="thumbs" role="group" aria-label="사진 고르기"></div>
+<p class="mockn info">사진은 모두 시안이에요. 실물과 조금 다를 수 있어요.</p>
 <div class="buy">
 <div class="row"><h2 data-out="model">CROWN</h2><span class="price"><s data-out="list">68,000</s> <span data-out="price">62,000원</span></span></div>
 <div class="colors" role="group" aria-label="색"><button type="button" data-slot="0" aria-pressed="true">블랙</button><button type="button" data-slot="1" aria-pressed="false">아이보리</button></div>
 <div class="opts" role="group" aria-label="구성"></div>
 <div class="inbox"><p class="eyebrow">In the box</p><ul aria-label="구성품"></ul></div>
+<div class="fold">
+<details data-cap><summary>소재 · 관리</summary><div><p>Cotton 100%</p><p>찬물에 손세탁. 색이 묻어날 수 있어요.</p><p class="info">케어 라벨 시안 기준이에요.</p></div></details>
+<details><summary>결제 · 수량</summary><div><p>계좌이체. 신청을 마치면 입금 계좌를 안내해 드려요.</p><p>프리오더는 정가에서 8.8% 할인.</p><p>CROWN · SMILEY는 각 88개 한정, 세트 주문도 여기에 들어가요.</p></div></details>
+</div>
 <a class="cta" href="#apply">PRE-ORDER</a>
 <p class="info">PRE-ORDER 8.8% OFF · 계좌이체 · CROWN · SMILEY LIMITED 88</p>
 </div>
@@ -373,6 +401,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <label class="ok"><input id="c-xfer" type="checkbox" name="xfer" required><span>[필수] 개인정보 국외 이전<small>신청 내역은 Google LLC(googlekrsupport@google.com)의 Google Sheets에 보관해요. 신청하는 즉시 암호화된 통신으로 미국 등 Google 데이터 센터가 있는 나라로 전송돼요. 항목과 보관 기간은 위와 같고, 신청 내역을 저장하고 관리하는 데만 써요. 동의하지 않아도 되지만, 그러면 온라인 신청을 받을 수 없어요.</small></span></label>
 <p class="msg" role="alert"></p>
 <button class="cta" type="submit">신청하고 입금 안내 받기</button>
+<dl class="terms"><div><dt>입금</dt><dd>계좌이체. 신청을 마치면 계좌를 안내해 드려요.</dd></div></dl>
 </form>
 <div class="done" hidden tabindex="-1"><p>신청이 접수됐어요.</p><p class="got" data-out="got"></p><div class="pay" data-out="pay"></div><button class="ghost" type="button" data-more>다른 모자도 신청하기</button></div>
 </section>
@@ -396,7 +425,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
     grip: { name: 'GRIPTOK', colors: ['crown', 'smiley'], opts: [{ k: 'one', t: '그립톡 단품', l: 18000, p: 16400 }] }
   };
   var NAMES = { black: '블랙', ivory: '아이보리', white: '화이트', crown: 'CROWN', smiley: 'SMILEY' };
-  var pick = { model: 'crown', color: 'black', opt: 'box', qty: 1 }, view = 'mood';
+  var pick = { model: 'crown', color: 'black', opt: 'box', qty: 1 };
   var optOf = function () { var o = MODELS[pick.model].opts; for (var i = 0; i < o.length; i++) if (o[i].k === pick.opt) return o[i]; return o[0]; };
   try { var Q = new URLSearchParams(location.search), qm = Q.get('m'), qc = Q.get('c'), qo = Q.get('o'); if (Object.prototype.hasOwnProperty.call(MODELS, qm)) { pick.model = qm; pick.opt = MODELS[qm].opts[0].k; if (MODELS[qm].colors.indexOf(qc) >= 0) pick.color = qc; else pick.color = MODELS[qm].colors[0]; MODELS[qm].opts.forEach(function (o) { if (o.k === qo) pick.opt = qo; }); } } catch (e) {} // 메인 사이트 SHOP에서 고른 모자로 시작
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
@@ -404,6 +433,35 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 사진 순서: 모자 단독컷 → 착용컷 → 자수 → 뒤(버클) → 패키지 (12/13 팀 의견). 실물 사진이 나오면 a/d-*.webp 파일만 바꾸면 됨
+  var shotsBox = $('.shots'), thumbs = $('.thumbs'), SHOTS = [], shotI = 0, shotLock = 0;
+  function shotsOf(key, label) {
+    if (pick.model === 'grip') return [['d-grip-' + pick.color, '그립톡', label + ' 그립톡 시안'], ['cap-' + key, '사용', '해 질 녘 옥상 난간 위, 휴대폰에 붙인 CROWN · SMILEY 그립톡']];
+    var note = pick.model === 'note';
+    return [
+      ['d-front-' + key, '앞', label + ' 모자 시안, 앞모습. 오른쪽 아래 작은 사진은 뒷모습'],
+      ['cap-' + key, '착용', label + ' 모자를 쓴 모델, 밤거리 플래시 룩북'],
+      [note ? 'd-emb-note' : 'd-emb-' + key, note ? '패치' : '자수', note ? '왕관을 쓴 음표 패치 시안, 가까이' : label + ' 모자 앞 자수 시안, 가까이'],
+      ['d-back-' + key, note ? '뒤' : '뒤 · 버클', label + ' 모자 시안, 뒷모습' + (note ? '' : '. 왕관을 새긴 버클')],
+      [note ? 'd-pack-pouch' : 'd-pack-box', '패키지', note ? 'PVC 파우치에 담긴 NOTE 모자' : 'J INDUSTRY 홀로그램 박스']
+    ];
+  }
+  function markShot(i) {
+    shotI = i; $('.stage .cnt').textContent = (i + 1) + ' / ' + SHOTS.length;
+    [].forEach.call(thumbs.children, function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+    $('.stage .pv').disabled = i === 0; $('.stage .nx').disabled = i === SHOTS.length - 1;
+  }
+  function goShot(i) {
+    i = Math.max(0, Math.min(SHOTS.length - 1, i)); shotLock = Date.now() + 600; markShot(i);
+    var x = i * shotsBox.clientWidth; if (shotsBox.scrollTo) shotsBox.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); else shotsBox.scrollLeft = x;
+  }
+  shotsBox.addEventListener('scroll', function () {
+    if (Date.now() < shotLock) return;
+    var i = Math.round(shotsBox.scrollLeft / Math.max(1, shotsBox.clientWidth)); if (i !== shotI && i >= 0 && i < SHOTS.length) markShot(i);
+  }, { passive: true });
+  $('.stage .pv').addEventListener('click', function () { goShot(shotI - 1); });
+  $('.stage .nx').addEventListener('click', function () { goShot(shotI + 1); });
+  shotsBox.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); goShot(shotI + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goShot(shotI - 1); } });
   function render() {
     var m = MODELS[pick.model];
     $$('.models button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.model === pick.model)); });
@@ -411,11 +469,20 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
       var c = m.colors[i]; b.dataset.color = c; b.textContent = NAMES[c];
       b.setAttribute('aria-pressed', String(c === pick.color));
     });
-    var key = pick.model + '-' + pick.color, mood = $('.stage .mood'), spec = $('.stage .spec'), label = m.name + ' ' + NAMES[pick.color];
-    if (mood.getAttribute('src') !== 'a/cap-' + key + '.webp') { mood.src = 'a/cap-' + key + '.webp'; mood.alt = pick.model === 'grip' ? '해 질 녘 옥상 난간 위의 CROWN · SMILEY 그립톡' : label + ' 모자를 쓴 모델, 밤거리 플래시 룩북'; }
-    if (spec.getAttribute('src') !== 'a/sheet-' + key + '.webp') { spec.src = 'a/sheet-' + key + '.webp'; spec.alt = label + ' 확정 시안. 오른쪽 아래 작은 사진은 뒷모습'; }
-    mood.hidden = view !== 'mood'; spec.hidden = view !== 'spec';
-    $$('.views button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+    var key = pick.model + '-' + pick.color, label = m.name + ' ' + NAMES[pick.color];
+    if (shotsBox.dataset.k !== key) {
+      shotsBox.dataset.k = key; shotsBox.textContent = ''; thumbs.textContent = ''; SHOTS = shotsOf(key, label);
+      SHOTS.forEach(function (s, i) {
+        var im = document.createElement('img'); im.alt = s[2]; im.width = 880; im.height = 1100; im.decoding = 'async'; if (i) im.loading = 'lazy'; im.src = 'a/' + s[0] + '.webp';
+        shotsBox.appendChild(im);
+        var b = document.createElement('button'), t = document.createElement('img'), sp = document.createElement('span');
+        b.type = 'button'; b.setAttribute('aria-label', s[1] + ' 사진 보기');
+        t.alt = ''; t.width = 88; t.height = 88; t.loading = 'lazy'; t.decoding = 'async'; t.src = 'a/' + s[0] + '.webp'; sp.textContent = s[1];
+        b.appendChild(t); b.appendChild(sp); b.addEventListener('click', function () { goShot(i); }); thumbs.appendChild(b);
+      });
+      shotLock = Date.now() + 300; shotsBox.scrollLeft = 0; markShot(0);
+    }
+    var capFold = $('.fold [data-cap]'); if (capFold) capFold.hidden = pick.model === 'grip';
     var o = optOf(), box = $('.opts');
     $('[data-out=model]').textContent = m.name;
     $('[data-out=list]').textContent = o.l.toLocaleString('ko-KR');
@@ -453,20 +520,8 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
   function setModel(k) { pick.model = k; pick.opt = MODELS[k].opts[0].k; if (MODELS[k].colors.indexOf(pick.color) < 0) pick.color = MODELS[k].colors[0]; render(); }
   $$('.models button').forEach(function (b) { b.addEventListener('click', function () { setModel(b.dataset.model); }); });
   $$('.colors button').forEach(function (b) { b.addEventListener('click', function () { pick.color = b.dataset.color; render(); }); });
-  $$('.views button').forEach(function (b) { b.addEventListener('click', function () { view = b.dataset.view; render(); }); });
-  // 모자 사진을 옆으로 밀면 다음 모자
-  (function () {
-    var st = $('.stage'), x0 = null, y0 = 0, keys = Object.keys(MODELS);
-    st.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    st.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-      setModel(keys[(keys.indexOf(pick.model) + (dx < 0 ? 1 : -1) + keys.length) % keys.length]);
-    }, { passive: true });
-  })();
   // 나머지 모자 사진은 다 열린 뒤에 미리 받아 둠
-  window.addEventListener('load', function () { setTimeout(function () { Object.keys(MODELS).forEach(function (k) { MODELS[k].colors.forEach(function (c) { new Image().src = 'a/cap-' + k + '-' + c + '.webp'; }); }); }, 2500); });
+  window.addEventListener('load', function () { setTimeout(function () { Object.keys(MODELS).forEach(function (k) { MODELS[k].colors.forEach(function (c) { new Image().src = 'a/' + (k === 'grip' ? 'd-grip-' + c : 'd-front-' + k + '-' + c) + '.webp'; }); }); }, 2500); });
 
   // 기록 사진 넘기기
   (function () {
