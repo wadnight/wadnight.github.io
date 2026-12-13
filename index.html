@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>J INDUSTRY® Official Store</title>
 <meta name="description" content="J INDUSTRY 공식 스토어. CIRCUIT 008 HEAVY IS THE HEAD 프리오더와 2018년 CIRCUIT 001부터의 아카이브.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#060505">
 <meta property="og:type" content="website">
 <meta property="og:title" content="J INDUSTRY® Official Store">
 <meta property="og:description" content="CIRCUIT 008 HEAVY IS THE HEAD. Pre-order open.">
@@ -17,23 +17,29 @@
 <link rel="preload" href="/008/a/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'ArchivoJ';src:url(/008/a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* J INDUSTRY: 검정 바탕, 주황 신호. /008 과 같은 값. 제품 사진만 밝은 판 위에 놓는다. (12/13 팀 의견: 홈은 검정·주황, GATE 008, 서울 시계) */
 :root{
-  --paper:#fff;--ink:#000;--tile:#f3f2f0;--mute:#77756f;--rule:#e4e3df;--signal:#f36229;
+  --bg:#060505;--fg:#F3EFE7;--mute:#9C958B;--rule:rgba(243,239,231,.16);--raise:#121010;--tile:#f3f2f0;
+  --signal:#F36229;--on-signal:#120703;--logo:var(--signal);--cta:var(--signal);--on-cta:var(--on-signal);
   --f:'ArchivoJ','Helvetica Neue',Arial,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
   /* 황금비 간격 */
   --s1:.618rem;--s2:1rem;--s3:1.618rem;--s4:2.618rem;--s5:4.236rem;--s6:6.854rem;
   --gut:clamp(.875rem,2.6vw,1.618rem);--bar:3.5rem;
+  color-scheme:dark;
 }
+/* 흰 바탕 판: <html data-theme="light"> 한 줄로 바뀜 */
+html[data-theme=light]{--bg:#fff;--fg:#000;--mute:#77756f;--rule:#e4e3df;--raise:#fff;--logo:#000;--cta:#000;--on-cta:#fff;color-scheme:light}
+html[data-theme=light] .log{--raise:#000;--fg:#fff;--mute:#a09e98;--rule:#2a2a28}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 2.875rem)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 2.875rem);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,svg{display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 .nb{white-space:nowrap}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.6rem 1rem;z-index:99}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--fg);color:var(--bg);padding:.6rem 1rem;z-index:99}
 .skip:focus{left:0}
 sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-height:0}
 
@@ -45,9 +51,9 @@ sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-
 @keyframes tape{to{transform:translateX(-50%)}}
 
 /* 머리줄 */
-.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
 .top .in{display:flex;align-items:center;gap:.25rem;height:var(--bar);padding:0 calc(var(--gut) - .5rem) 0 var(--gut)}
-.logo{display:block;width:clamp(7.4rem,31vw,9.6rem);color:#000;margin-right:auto}
+.logo{display:block;width:clamp(7.4rem,31vw,9.6rem);color:var(--logo);margin-right:auto}
 .logo svg{width:100%;height:auto}
 .nav{display:none;gap:var(--s3);margin-right:var(--s2)}
 .nav a{font-size:.8125rem;font-weight:600;text-decoration:none}
@@ -55,16 +61,16 @@ sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-
 @media (min-width:56rem){.nav{display:flex}}
 .ico{display:grid;place-items:center;width:2.75rem;height:2.75rem;background:none;border:0;padding:0;cursor:pointer}
 .ico svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.6}
-.po{display:inline-flex;align-items:center;height:2rem;padding:0 .8rem;background:#000;color:#fff;text-decoration:none;font-size:.75rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.po:hover{background:var(--signal);color:#000}
+.po{display:inline-flex;align-items:center;height:2rem;padding:0 .8rem;background:var(--cta);color:var(--on-cta);text-decoration:none;font-size:.75rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.po:hover{background:var(--fg);color:var(--bg)}
 .sbox{display:flex;align-items:center;gap:.5rem;border-top:1px solid var(--rule);padding:0 var(--gut);height:3rem}
-.sbox input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:1rem;font-weight:500}
+.sbox input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:1rem;font-weight:500}
 .sbox input::placeholder{color:var(--mute)}
 .sbox output{font-size:.75rem;color:var(--mute);white-space:nowrap}
 .sbox button{background:none;border:0;padding:.5rem 0 .5rem .5rem;font-size:.75rem;font-weight:600;cursor:pointer}
 
 /* 첫 화면 */
-.hero{position:relative;background:#000;color:#fff}
+.hero{position:relative;background:#000;color:#F3EFE7}
 .hero .ph{display:grid;grid-template-columns:1fr;aspect-ratio:4/5;max-height:72svh;width:100%;overflow:hidden}
 .hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
 .hero .ph img:nth-child(n+2){display:none}
@@ -72,24 +78,26 @@ sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-
   .hero .ph{grid-template-columns:repeat(3,1fr);aspect-ratio:auto;height:min(41.67vw,80svh);max-height:none;gap:2px}
   .hero .ph img:nth-child(n+2){display:block}
 }
+.hero .gate{position:absolute;left:0;right:0;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:0;padding:.75rem var(--gut) var(--s4);background:linear-gradient(to bottom,rgba(0,0,0,.62),rgba(0,0,0,0));font-weight:700;font-stretch:112%;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.hero .gate b{display:inline-block;margin-right:.7em;padding:.26rem .46rem;background:var(--signal);color:var(--on-signal);font-weight:800}
 .hero .tx{position:absolute;left:0;right:0;bottom:0;padding:var(--s6) var(--gut) var(--s3);background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.42) 48%,rgba(0,0,0,0))}
 .hero .k{margin:0 0 .35rem;font-size:.8125rem;font-weight:700;letter-spacing:.04em}
 .hero h1{margin:0;font-weight:800;font-stretch:125%;font-size:clamp(2.2rem,9.6vw,4.236rem);line-height:.9;letter-spacing:-.015em;text-transform:uppercase;max-width:11ch}
 .hero .m{margin:var(--s1) 0 var(--s2);font-size:.8125rem;font-weight:500;line-height:1.45}
 .btns{display:flex;flex-wrap:wrap;gap:.5rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1.4rem;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;font-size:.8125rem;font-weight:700;letter-spacing:.04em;cursor:pointer}
-.btn.fill{background:#fff;color:#000;border-color:#fff}
-.btn.fill:hover{background:var(--signal);border-color:var(--signal)}
-.btn.ink{background:#000;color:#fff;border-color:#000}
-.btn.ink:hover{background:var(--signal);border-color:var(--signal);color:#000}
+.btn.fill{background:var(--signal);color:var(--on-signal);border-color:var(--signal)}
+.btn.fill:hover{background:#F3EFE7;border-color:#F3EFE7}
+.btn.ink{background:var(--cta);color:var(--on-cta);border-color:var(--cta)}
+.btn.ink:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 
 /* 필터 줄 */
-.bar{position:sticky;top:var(--bar);z-index:20;display:flex;align-items:stretch;height:2.875rem;background:#fff;border-bottom:1px solid var(--rule);padding:0 calc(var(--gut) - .5rem) 0 var(--gut);scroll-margin-top:var(--bar)}
+.bar{position:sticky;top:var(--bar);z-index:20;display:flex;align-items:stretch;height:2.875rem;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 calc(var(--gut) - .5rem) 0 var(--gut);scroll-margin-top:var(--bar)}
 .chips{display:flex;gap:1.15rem;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-right:1rem;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;background:none;border:0;padding:0;font-size:.8125rem;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
-.chip:hover{color:#000}
-.chip[aria-pressed=true]{color:#000;box-shadow:inset 0 -2px 0 #000}
+.chip:hover{color:var(--fg)}
+.chip[aria-pressed=true]{color:var(--fg);box-shadow:inset 0 -2px 0 var(--signal)}
 .view{flex:none;border-left:1px solid var(--rule);margin-left:.25rem}
 
 /* 제품 */
@@ -110,8 +118,7 @@ sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-
 .tile img.b{object-position:50% 22%;opacity:0;transition:opacity .22s ease}
 .tile:hover img.b,.tile:focus-visible img.b{opacity:1}
 .tag{position:absolute;left:.6rem;top:.5rem;font-size:.625rem;font-weight:700;letter-spacing:.04em;line-height:1}
-.tag.new{background:var(--signal);color:#000;padding:.28rem .4rem}
-.tag.arc{color:var(--mute)}
+.tag.new{background:var(--signal);color:var(--on-signal);padding:.28rem .4rem}
 .info{padding:.7rem .5rem 1.5rem;text-align:center}
 .info h3{margin:0;font-size:.8125rem;font-weight:600;letter-spacing:.03em;line-height:1.3}
 .info .sub{margin:.12rem 0 0;font-size:.75rem;color:var(--mute);line-height:1.3}
@@ -121,28 +128,43 @@ sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-
 .empty{padding:var(--s5) var(--gut);text-align:center}
 .empty p{margin:0 0 var(--s2);font-size:.9375rem}
 
-/* CIRCUIT 표 */
-.log{background:#000;color:#fff;padding:var(--s5) var(--gut) var(--s5);margin-top:var(--s5)}
+/* CIRCUIT: 회차마다 그날의 음악 하나, 물건 하나 */
+.log{background:var(--raise);color:var(--fg);padding:var(--s5) var(--gut) var(--s5);margin-top:var(--s5);border-top:1px solid var(--rule)}
 .log .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2)}
 .log h2,.rec h2{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(2.2rem,9vw,4.236rem);line-height:.86;letter-spacing:-.025em;text-transform:uppercase}
-.log .clk{margin:0;font-size:.75rem;font-weight:600;color:#a09e98;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log .clk{margin:0;font-size:.75rem;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .board{width:100%;border-collapse:collapse;margin-top:var(--s3);font-variant-numeric:tabular-nums}
-.board th{padding:.5rem .75rem .5rem 0;border-bottom:1px solid #3a3a38;text-align:left;font-size:.6875rem;font-weight:600;color:#a09e98}
-.board td{padding:.85rem .75rem .85rem 0;border-bottom:1px solid #262624;font-size:.875rem;vertical-align:baseline}
+.board th{padding:.5rem .875rem .5rem 0;border-bottom:1px solid var(--rule);text-align:left;font-size:.6875rem;font-weight:600;color:var(--mute);white-space:nowrap}
+.board th:last-child{padding-right:0}
+.board td{padding:.7rem .875rem .7rem 0;border-bottom:1px solid var(--rule);font-size:.875rem;vertical-align:middle}
 .board .f{font-weight:800;font-stretch:118%;white-space:nowrap}
+.board .ph{width:3.5rem}
+.board .ph img{width:3.5rem;height:3.5rem;object-fit:cover;background:var(--tile)}
 .board .d{font-weight:700;font-stretch:112%;text-transform:uppercase}
-.board .w,.board .g{color:#c9c7c1}
+.board .w{white-space:nowrap}
+.board .w,.board .g{color:var(--mute)}
+.board .so a,.board .su a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.board .so a:hover,.board .su a:hover{color:var(--signal)}
+.board .k{display:none}
 .board .s{text-align:right;padding-right:0;white-space:nowrap}
-.st{font-size:.75rem;font-weight:700;color:#a09e98}
-.st.on{color:#000;background:var(--signal);padding:.22rem .45rem}
-@media (max-width:43.99rem){
+.st{font-size:.75rem;font-weight:700;color:var(--mute)}
+.st.on{color:var(--on-signal);background:var(--signal);padding:.22rem .45rem}
+@media (max-width:59.99rem){
   .board thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .board tr{display:grid;grid-template-columns:3.4rem 1fr auto;column-gap:.5rem;padding:.8rem 0;border-bottom:1px solid #262624}
+  .board tr{display:grid;grid-template-columns:4.25rem 1fr auto;column-gap:.875rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
   .board td{display:block;padding:0;border:0}
-  .board .f{grid-row:1/4}
-  .board .d{grid-column:2}
-  .board .w,.board .g{grid-column:2;font-size:.75rem}
+  .board .ph{grid-column:1;grid-row:1/7;width:auto}
+  .board .ph img{width:4.25rem;height:4.25rem}
+  .board .f{grid-column:2;grid-row:1;font-size:.75rem;color:var(--mute)}
   .board .s{grid-column:3;grid-row:1}
+  .board .d{grid-column:2/4;grid-row:2;font-size:1rem;line-height:1.15;padding:.15rem 0 .2rem}
+  .board .w{grid-column:2/4;grid-row:3;font-size:.75rem;line-height:1.4}
+  .board .g{grid-column:2/4;grid-row:4;font-size:.75rem;line-height:1.4}
+  .board .so{grid-column:2/4;grid-row:5;font-size:.8125rem;padding-top:.45rem}
+  .board .su{grid-column:2/4;grid-row:6;font-size:.8125rem;padding-top:.15rem}
+  .board .so:empty{display:none}
+  .board .so:empty + .su{padding-top:.45rem}
+  .board .k{display:inline-block;width:3.5rem;color:var(--mute);font-size:.6875rem;font-weight:600}
 }
 
 /* 기록 */
@@ -150,12 +172,12 @@ sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-
 .rec h2{padding:0 var(--gut)}
 .reel{display:flex;gap:2px;overflow-x:auto;margin-top:var(--s3);padding:0 var(--gut);scroll-snap-type:x proximity;scrollbar-width:thin}
 .reel figure{flex:none;margin:0;scroll-snap-align:start}
-.reel img{height:min(66vw,25rem);width:auto;background:var(--tile)}
+.reel img{height:min(66vw,25rem);width:auto;background:var(--raise)}
 .reel figcaption{padding:.5rem 0 .25rem;font-size:.6875rem;color:var(--mute);max-width:16rem}
 
 /* 꼬리 */
 .foot{border-top:1px solid var(--rule);padding:var(--s4) var(--gut) var(--s3)}
-.foot .big{color:#000}
+.foot .big{color:var(--logo)}
 .foot .big svg{width:100%;height:auto}
 .foot .row{display:flex;flex-wrap:wrap;gap:.6rem var(--s4);margin-top:var(--s3);font-size:.8125rem;font-weight:600}
 .foot .row a{text-decoration:none}
@@ -163,8 +185,8 @@ sup{font-size:.62em;font-weight:500;vertical-align:.55em;margin-left:.18em;line-
 .foot .cp{margin:var(--s2) 0 0;font-size:.6875rem;color:var(--mute)}
 
 /* 메뉴 */
-dialog{border:0;padding:0;color:#000;background:#fff}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog{border:0;padding:0;color:var(--fg);background:var(--raise)}
+dialog::backdrop{background:rgba(0,0,0,.62)}
 #menu{margin:0 0 0 auto;width:min(24rem,88vw);height:100dvh;max-height:none}
 #menu[open]{animation:slide .2s ease-out}
 @keyframes slide{from{transform:translateX(1.5rem);opacity:0}}
@@ -183,24 +205,24 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 #qv .in{position:relative;height:100%;overflow:auto;display:block}
 #qv .pw{position:relative;background:var(--tile)}
 #qv .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--tile)}
-#qv .pv,#qv .nx{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88)}
-#qv .pv{left:.25rem}
-#qv .nx{right:.25rem}
-#qv .pc{position:absolute;left:.6rem;bottom:.55rem;padding:.22rem .42rem;background:rgba(255,255,255,.88);font-size:.6875rem;font-weight:700;font-variant-numeric:tabular-nums}
 #qv .pics::-webkit-scrollbar{display:none}
 #qv .pics img{flex:none;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center}
+#qv .pv,#qv .nx{position:absolute;top:50%;transform:translateY(-50%);background:rgba(6,5,5,.72);color:#F3EFE7}
+#qv .pv{left:.25rem}
+#qv .nx{right:.25rem}
+#qv .pc{position:absolute;left:.6rem;bottom:.55rem;padding:.22rem .42rem;background:rgba(6,5,5,.72);color:#F3EFE7;font-size:.6875rem;font-weight:700;font-variant-numeric:tabular-nums}
 #qv .txt{padding:var(--s3) var(--gut) var(--s4)}
 #qv .k{display:flex;justify-content:space-between;margin:0 0 var(--s2);font-size:.6875rem;font-weight:700;color:var(--mute)}
 #qv h2{margin:0;font-weight:800;font-stretch:118%;font-size:1.618rem;line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
 #qv .sub{margin:.3rem 0 0;font-size:.875rem;color:var(--mute)}
-#qv dl{margin:var(--s3) 0 0;border-top:1px solid #000}
+#qv dl{margin:var(--s3) 0 0;border-top:1px solid var(--fg)}
 #qv dl div{display:grid;grid-template-columns:6.5rem 1fr;gap:.5rem;padding:.6rem 0;border-bottom:1px solid var(--rule);font-size:.8125rem}
 #qv dt{color:var(--mute);font-weight:500}
 #qv dd{margin:0;font-weight:600}
 #qv .off{margin:var(--s3) 0 var(--s1);font-size:.8125rem}
 #qv .pn{display:flex;gap:.5rem;margin-top:var(--s3)}
 #qv .pn .btn{flex:1}
-#qv .x{position:absolute;right:.25rem;top:.25rem;background:#fff;z-index:2}
+#qv .x{position:absolute;right:.25rem;top:.25rem;background:var(--raise);z-index:2}
 #qv .x svg,#menu .x svg{width:1.1rem;height:1.1rem}
 @media (min-width:56rem){
   #qv{width:min(70rem,94vw);height:min(43.26rem,90vh);margin:auto}
@@ -241,6 +263,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 <main>
 <section class="hero" aria-labelledby="h-hero">
+  <p class="gate"><span><b>Now boarding</b>Gate 008</span><span>SEL <span data-clk>--:--</span></span></p>
   <div class="ph">
     <img src="/008/a/hero-look.webp" width="959" height="1232" alt="고가도로 밑 밤거리에서 CROWN 블랙 모자를 쓴 남자. 가죽 재킷, 플래시 사진" fetchpriority="high">
     <img src="/008/a/cap-smiley-ivory.webp" width="880" height="1100" alt="지하철 승강장에서 SMILEY 아이보리 모자를 쓴 여자. 바시티 재킷, 플래시 사진" loading="lazy" decoding="async">
@@ -341,18 +364,18 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div>
 
 <section class="log" id="log" aria-labelledby="h-log">
-  <div class="hd"><h2 id="h-log">Flight log</h2><p class="clk">SEL <span id="clk">--:--</span></p></div>
+  <div class="hd"><h2 id="h-log">Flight log</h2><p class="clk">SEL <span data-clk>--:--</span></p></div>
   <table class="board">
-    <thead><tr><th scope="col">Flight</th><th scope="col">Destination</th><th scope="col">Date</th><th scope="col">Gate</th><th scope="col" style="text-align:right">Status</th></tr></thead>
+    <thead><tr><th scope="col">Flight</th><td></td><th scope="col">Destination</th><th scope="col">Date</th><th scope="col">Gate</th><th scope="col">Sound</th><th scope="col">Supply</th><th scope="col" style="text-align:right">Status</th></tr></thead>
     <tbody>
-<tr><td class="f">C008</td><td class="d">Heavy Is The Head</td><td class="w">2026.12.12 – 12.24</td><td class="g">DDP 디자인랩 1층, Seoul</td><td class="s"><span class="st on">Boarding</span></td></tr>
-<tr><td class="f">C007</td><td class="d">Just Like Your First Trip</td><td class="w">2021 – 2024</td><td class="g">Studio Mimosa</td><td class="s"><span class="st">Arrived</span></td></tr>
-<tr><td class="f">C006</td><td class="d">Deliver Supply</td><td class="w">2019</td><td class="g">동해</td><td class="s"><span class="st">Arrived</span></td></tr>
-<tr><td class="f">C005</td><td class="d">Clear For Take Off</td><td class="w">2019.05.11</td><td class="g">ALVER, Gangnam</td><td class="s"><span class="st">Arrived</span></td></tr>
-<tr><td class="f">C004</td><td class="d">1-800-Good-Trips-Only</td><td class="w">2019.02.02</td><td class="g">LIVIN&#x27;, Itaewon</td><td class="s"><span class="st">Arrived</span></td></tr>
-<tr><td class="f">C003</td><td class="d">No Bad Trip Guaranteed</td><td class="w">2018.12.08</td><td class="g">Hot In Here, Cheongdam</td><td class="s"><span class="st">Arrived</span></td></tr>
-<tr><td class="f">C002</td><td class="d">Heads Will Roll</td><td class="w">2018.11</td><td class="g">Club Chroma</td><td class="s"><span class="st">Arrived</span></td></tr>
-<tr><td class="f">C001</td><td class="d">Stone Always Fits</td><td class="w">2018.10.12</td><td class="g">Reverente</td><td class="s"><span class="st">Arrived</span></td></tr>
+<tr><td class="f">C008</td><td class="ph"><a href="/008/?m=crown&amp;c=black#crown" tabindex="-1" aria-hidden="true"><img src="/008/a/sheet-crown-black.webp" width="700" height="700" alt="" loading="lazy" decoding="async"></a></td><td class="d">Heavy Is The Head</td><td class="w">2026.12.12 – 12.24</td><td class="g">DDP 디자인랩 1층, Seoul</td><td class="so"><span class="k">Sound</span><a href="/008/">Opening film</a></td><td class="su"><span class="k">Supply</span><a href="/008/?m=crown&amp;c=black#crown">Crown</a></td><td class="s"><span class="st on">Boarding</span></td></tr>
+<tr><td class="f">C007</td><td class="ph"><a href="#p=c007-studio-mimosa-tee" data-p="c007-studio-mimosa-tee" tabindex="-1" aria-hidden="true"><img src="/assets/shop/c007-studio-mimosa-tee.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></a></td><td class="d">Just Like Your First Trip</td><td class="w">2021 – 2024</td><td class="g">Studio Mimosa</td><td class="so"></td><td class="su"><span class="k">Supply</span><a href="#p=c007-studio-mimosa-tee" data-p="c007-studio-mimosa-tee">Studio Mimosa T-Shirt</a></td><td class="s"><span class="st">Arrived</span></td></tr>
+<tr><td class="f">C006</td><td class="ph"><img src="/008/a/h148.webp" width="960" height="657" alt="DELIVER SUPPLY 테이프 그래픽" loading="lazy" decoding="async"></td><td class="d">Deliver Supply</td><td class="w">2019</td><td class="g">동해</td><td class="so"><span class="k">Sound</span><span>Sunset performance film, 2019.08.01</span></td><td class="su"><span class="k">Supply</span><span>Bucket Hat, T-Shirt</span></td><td class="s"><span class="st">Arrived</span></td></tr>
+<tr><td class="f">C005</td><td class="ph"><a href="#p=y19-clear-for-take-off-tee" data-p="y19-clear-for-take-off-tee" tabindex="-1" aria-hidden="true"><img src="/assets/shop/y19-clear-for-take-off-tee.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></a></td><td class="d">Clear For Take Off</td><td class="w">2019.05.11</td><td class="g">ALVER, Gangnam</td><td class="so"></td><td class="su"><span class="k">Supply</span><a href="#p=y19-clear-for-take-off-tee" data-p="y19-clear-for-take-off-tee">Clear For Take Off T-Shirt</a></td><td class="s"><span class="st">Arrived</span></td></tr>
+<tr><td class="f">C004</td><td class="ph"><a href="#p=y19-airstrip-t-black" data-p="y19-airstrip-t-black" tabindex="-1" aria-hidden="true"><img src="/assets/shop/y19-airstrip-t-black.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></a></td><td class="d">1-800-Good-Trips-Only</td><td class="w">2019.02.02</td><td class="g">LIVIN&#x27;, Itaewon</td><td class="so"><span class="k">Sound</span><a href="https://ra.co/events/1218386" target="_blank" rel="noopener">1-800-Good-Trips-Only, with Nuki</a></td><td class="su"><span class="k">Supply</span><a href="#p=y19-airstrip-t-black" data-p="y19-airstrip-t-black">Airstrip T</a></td><td class="s"><span class="st">Arrived</span></td></tr>
+<tr><td class="f">C003</td><td class="ph"><a href="#p=c003-hoodie-black" data-p="c003-hoodie-black" tabindex="-1" aria-hidden="true"><img src="/assets/shop/c003-hoodie-black.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></a></td><td class="d">No Bad Trip Guaranteed</td><td class="w">2018.12.08</td><td class="g">Hot In Here, Cheongdam</td><td class="so"><span class="k">Sound</span><a href="https://www.genie.co.kr/detail/songInfo?xgnm=88397843" target="_blank" rel="noopener">No Bad Trip Guaranteed, W.A.D</a></td><td class="su"><span class="k">Supply</span><a href="#p=c003-hoodie-black" data-p="c003-hoodie-black">No Bad Trip Guaranteed Hoodie</a></td><td class="s"><span class="st">Arrived</span></td></tr>
+<tr><td class="f">C002</td><td class="ph"><a href="#p=c002-sweatshirt" data-p="c002-sweatshirt" tabindex="-1" aria-hidden="true"><img src="/assets/shop/c002-sweatshirt.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></a></td><td class="d">Heads Will Roll</td><td class="w">2018.11</td><td class="g">Club Chroma</td><td class="so"></td><td class="su"><span class="k">Supply</span><a href="#p=c002-sweatshirt" data-p="c002-sweatshirt">Heads Will Roll Sweatshirt</a></td><td class="s"><span class="st">Arrived</span></td></tr>
+<tr><td class="f">C001</td><td class="ph"><a href="#p=c001-sweatshirt-navy" data-p="c001-sweatshirt-navy" tabindex="-1" aria-hidden="true"><img src="/assets/shop/c001-sweatshirt-navy.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></a></td><td class="d">Stone Always Fits</td><td class="w">2018.10.12</td><td class="g">Reverente</td><td class="so"></td><td class="su"><span class="k">Supply</span><a href="#p=c001-sweatshirt-navy" data-p="c001-sweatshirt-navy">Stone Always Fits Sweatshirt</a></td><td class="s"><span class="st">Arrived</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -482,7 +505,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     var pics=$('#qv-p');pics.textContent='';
     p.i.forEach(function(m,k){var i=new Image();i.src=m[0];i.alt=m[1];i.width=m[2];i.height=m[3];if(k)i.loading='lazy';pics.appendChild(i)});
     pics.scrollLeft=0;pn=p.i.length;pic(0);
-    var h=$('#qv-n');h.textContent='';p.n.split(' ').forEach(function(w,k){if(k)h.appendChild(d.createTextNode(' '));if(w.indexOf('-')>-1){var sp=d.createElement('span');sp.className='nb';sp.textContent=w;h.appendChild(sp)}else{h.appendChild(d.createTextNode(w))}});$('#qv-s').textContent=p.s;$('#qv-s').hidden=!p.s;
+    var h=$('#qv-n');h.textContent='';p.n.split(' ').forEach(function(w,k){if(k)h.appendChild(d.createTextNode(' '));if(w.indexOf('-')>-1){var sp=d.createElement('span');sp.className='nb';sp.textContent=w;h.appendChild(sp)}else{h.appendChild(d.createTextNode(w))}});
+    $('#qv-s').textContent=p.s;$('#qv-s').hidden=!p.s;
     $('#qv-c').textContent=(ORDER.indexOf(id)+1)+' / '+ORDER.length;
     var dl=$('#qv-r');dl.textContent='';
     p.r.concat([['Status','Archive']]).forEach(function(r){var w=d.createElement('div'),a=d.createElement('dt'),b=d.createElement('dd');a.textContent=r[0];b.textContent=r[1];w.appendChild(a);w.appendChild(b);dl.appendChild(w)});
@@ -506,8 +530,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   if(location.hash.indexOf('#p=')===0)openP(location.hash.slice(3),false);
 
   /* 서울 시각 */
-  var clk=$('#clk');
-  function tick(){try{clk.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}}
+  var clks=$$('[data-clk]');
+  function tick(){try{var t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'}).format(new Date());clks.forEach(function(c){c.textContent=t})}catch(e){}}
   tick();setInterval(tick,30000);
 })();
 </script>
