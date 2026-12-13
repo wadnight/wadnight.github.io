@@ -232,20 +232,21 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .pn span{color:var(--mute);font-weight:500;margin:0 .5em}
 
 /* 룩북 */
-.ents.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:46rem;margin:0 auto}
+.ents.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:68rem;margin:0 auto}
 .ent .cv.lk{aspect-ratio:4/5}
 .lbn{margin:0 auto;padding:0 var(--gut) var(--s3);max-width:34rem;text-align:center;font-size:.6875rem;line-height:1.6;color:var(--mute)}
 .looks + .lbn{padding-top:var(--s2);padding-bottom:0}
 .lbn a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .lbn a:hover{color:var(--signal)}
-.looks{list-style:none;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr);column-gap:.625rem;row-gap:var(--s3);max-width:68rem}
+.looks{list-style:none;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr);column-gap:.625rem;row-gap:var(--s2);max-width:68rem}
 @media (min-width:44rem){.looks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}}
 .looks figure{margin:0}
 .looks a{display:block;text-decoration:none}
 .looks img{display:block;width:100%;height:auto;background:var(--raise)}
-.looks figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem .1rem 0;font-size:.6875rem;font-weight:600;letter-spacing:.06em;line-height:1.4;text-transform:uppercase}
+.looks figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:0 .1rem;font-size:.6875rem;font-weight:600;letter-spacing:.06em;line-height:1.4;text-transform:uppercase}
+.looks figcaption .c a{display:inline-flex;align-items:center;min-height:2.75rem}
 .looks figcaption a:hover{color:var(--signal)}
-.looks figcaption span{flex:none;color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.looks figcaption .y{flex:none;color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
 
 /* 홈 격자 안의 룩북 한 칸: 제품 두 칸 너비, 높이는 제품 칸과 같게 */
 .feat{grid-column:1/-1}
@@ -284,12 +285,12 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 <div class="hd"><p class="k"><a class="cat" href="/lookbook/">Lookbook</a></p><p class="k">Circuit 008</p><h1>Heavy Is The Head</h1><p class="d">2026</p></div>
 <p class="lbn">Previews made in 2026 with AI from the cap designs. The finished caps may differ slightly.</p>
 <ul class="looks">
-<li><figure><a href="/008/#crown"><img src="/assets/look/lb008-three-800.webp" srcset="/assets/look/lb008-three-800.webp 800w, /assets/look/lb008-three.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="해 질 녘 활주로 철망 앞에 나란히 선 세 사람의 뒷모습. 블랙, 아이보리, 화이트 모자와 뒤 버클" decoding="async"></a><figcaption><a href="/008/#crown">Crown, Smiley, Note</a></figcaption></figure></li>
-<li><figure><a href="/008/?m=crown&amp;c=black#crown"><img src="/assets/look/lb008-crown-black-800.webp" srcset="/assets/look/lb008-crown-black-800.webp 800w, /assets/look/lb008-crown-black.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="밤 고가도로 아래, CROWN 블랙 모자를 쓴 사람의 뒷모습. 왕관을 새긴 황동 버클" decoding="async"></a><figcaption><a href="/008/?m=crown&amp;c=black#crown">Crown, Black</a></figcaption></figure></li>
-<li><figure><a href="/008/?m=crown&amp;c=ivory#crown"><img src="/assets/look/lb008-crown-ivory-800.webp" srcset="/assets/look/lb008-crown-ivory-800.webp 800w, /assets/look/lb008-crown-ivory.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="해 질 녘 활주로 가장자리, 챙을 잡고 든 CROWN 아이보리 모자" loading="lazy" decoding="async"></a><figcaption><a href="/008/?m=crown&amp;c=ivory#crown">Crown, Ivory</a></figcaption></figure></li>
-<li><figure><a href="/008/?m=smiley&amp;c=black#crown"><img src="/assets/look/lb008-smiley-black-800.webp" srcset="/assets/look/lb008-smiley-black-800.webp 800w, /assets/look/lb008-smiley-black.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="탑승교 안, SMILEY 블랙 모자로 얼굴을 가린 사람" loading="lazy" decoding="async"></a><figcaption><a href="/008/?m=smiley&amp;c=black#crown">Smiley, Black</a></figcaption></figure></li>
-<li><figure><a href="/008/?m=smiley&amp;c=ivory#crown"><img src="/assets/look/lb008-smiley-ivory-800.webp" srcset="/assets/look/lb008-smiley-ivory-800.webp 800w, /assets/look/lb008-smiley-ivory.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="해 질 녘 계류장, 알루미늄 장비 케이스 위에 놓인 SMILEY 아이보리 모자" loading="lazy" decoding="async"></a><figcaption><a href="/008/?m=smiley&amp;c=ivory#crown">Smiley, Ivory</a></figcaption></figure></li>
-<li><figure><a href="/008/?m=note&amp;c=black#crown"><img src="/assets/look/lb008-note-800.webp" srcset="/assets/look/lb008-note-800.webp 800w, /assets/look/lb008-note.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="주황 전구가 켜진 연습실, 검정 피아노 위에 놓인 NOTE 블랙과 화이트 모자" loading="lazy" decoding="async"></a><figcaption><a href="/008/?m=note&amp;c=black#crown">Note, Black / White</a></figcaption></figure></li>
+<li><figure><a href="/008/#crown" tabindex="-1"><img src="/assets/look/lb008-three-800.webp" srcset="/assets/look/lb008-three-800.webp 800w, /assets/look/lb008-three.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="해 질 녘 활주로 철망 앞에 나란히 선 세 사람의 뒷모습. 블랙, 아이보리, 화이트 모자와 뒤 버클" decoding="async"></a><figcaption><span class="c"><a href="/008/#crown">Crown, Smiley, Note</a></span></figcaption></figure></li>
+<li><figure><a href="/008/?m=crown&amp;c=black#crown" tabindex="-1"><img src="/assets/look/lb008-crown-black-800.webp" srcset="/assets/look/lb008-crown-black-800.webp 800w, /assets/look/lb008-crown-black.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="밤 고가도로 아래, CROWN 블랙 모자를 쓴 사람의 뒷모습. 왕관을 새긴 황동 버클" decoding="async"></a><figcaption><span class="c"><a href="/008/?m=crown&amp;c=black#crown">Crown, Black</a></span></figcaption></figure></li>
+<li><figure><a href="/008/?m=crown&amp;c=ivory#crown" tabindex="-1"><img src="/assets/look/lb008-crown-ivory-800.webp" srcset="/assets/look/lb008-crown-ivory-800.webp 800w, /assets/look/lb008-crown-ivory.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="해 질 녘 활주로 가장자리, 챙을 잡고 든 CROWN 아이보리 모자" loading="lazy" decoding="async"></a><figcaption><span class="c"><a href="/008/?m=crown&amp;c=ivory#crown">Crown, Ivory</a></span></figcaption></figure></li>
+<li><figure><a href="/008/?m=smiley&amp;c=black#crown" tabindex="-1"><img src="/assets/look/lb008-smiley-black-800.webp" srcset="/assets/look/lb008-smiley-black-800.webp 800w, /assets/look/lb008-smiley-black.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="탑승교 안, SMILEY 블랙 모자로 얼굴을 가린 사람" loading="lazy" decoding="async"></a><figcaption><span class="c"><a href="/008/?m=smiley&amp;c=black#crown">Smiley, Black</a></span></figcaption></figure></li>
+<li><figure><a href="/008/?m=smiley&amp;c=ivory#crown" tabindex="-1"><img src="/assets/look/lb008-smiley-ivory-800.webp" srcset="/assets/look/lb008-smiley-ivory-800.webp 800w, /assets/look/lb008-smiley-ivory.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="해 질 녘 계류장, 알루미늄 장비 케이스 위에 놓인 SMILEY 아이보리 모자" loading="lazy" decoding="async"></a><figcaption><span class="c"><a href="/008/?m=smiley&amp;c=ivory#crown">Smiley, Ivory</a></span></figcaption></figure></li>
+<li><figure><a href="/008/?m=note&amp;c=black#crown" tabindex="-1"><img src="/assets/look/lb008-note-800.webp" srcset="/assets/look/lb008-note-800.webp 800w, /assets/look/lb008-note.webp 1600w" sizes="(min-width:68rem) 33rem, (min-width:44rem) 50vw, 100vw" width="1600" height="2000" alt="주황 전구가 켜진 연습실, 검정 피아노 위에 놓인 NOTE 블랙과 화이트 모자" loading="lazy" decoding="async"></a><figcaption><span class="c"><a href="/008/?m=note&amp;c=black#crown">Note, Black / White</a></span></figcaption></figure></li>
 </ul>
 <nav class="pn" aria-label="다른 룩북"><span></span><a href="/lookbook/archive-revisited/" rel="next">Archive Revisited<span aria-hidden="true">›</span></a></nav>
 </article>

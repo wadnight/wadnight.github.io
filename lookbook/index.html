@@ -232,20 +232,21 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .pn span{color:var(--mute);font-weight:500;margin:0 .5em}
 
 /* 룩북 */
-.ents.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:46rem;margin:0 auto}
+.ents.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:68rem;margin:0 auto}
 .ent .cv.lk{aspect-ratio:4/5}
 .lbn{margin:0 auto;padding:0 var(--gut) var(--s3);max-width:34rem;text-align:center;font-size:.6875rem;line-height:1.6;color:var(--mute)}
 .looks + .lbn{padding-top:var(--s2);padding-bottom:0}
 .lbn a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .lbn a:hover{color:var(--signal)}
-.looks{list-style:none;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr);column-gap:.625rem;row-gap:var(--s3);max-width:68rem}
+.looks{list-style:none;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr);column-gap:.625rem;row-gap:var(--s2);max-width:68rem}
 @media (min-width:44rem){.looks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}}
 .looks figure{margin:0}
 .looks a{display:block;text-decoration:none}
 .looks img{display:block;width:100%;height:auto;background:var(--raise)}
-.looks figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem .1rem 0;font-size:.6875rem;font-weight:600;letter-spacing:.06em;line-height:1.4;text-transform:uppercase}
+.looks figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:0 .1rem;font-size:.6875rem;font-weight:600;letter-spacing:.06em;line-height:1.4;text-transform:uppercase}
+.looks figcaption .c a{display:inline-flex;align-items:center;min-height:2.75rem}
 .looks figcaption a:hover{color:var(--signal)}
-.looks figcaption span{flex:none;color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.looks figcaption .y{flex:none;color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
 
 /* 홈 격자 안의 룩북 한 칸: 제품 두 칸 너비, 높이는 제품 칸과 같게 */
 .feat{grid-column:1/-1}
@@ -281,7 +282,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 </header>
 <main id="main">
 <h1 class="pt">Lookbook</h1>
-<p class="pl">2026</p>
+<p class="pl">2026, images made with AI</p>
 <ul class="ents two">
 <li class="ent"><a href="/lookbook/008/"><span class="cv lk"><img src="/assets/look/lb008-three-800.webp" srcset="/assets/look/lb008-three-800.webp 800w, /assets/look/lb008-three.webp 1600w" sizes="(min-width:46rem) 22rem, 50vw" width="1600" height="2000" alt="해 질 녘 활주로 철망 앞에 나란히 선 세 사람의 뒷모습. 블랙, 아이보리, 화이트 모자와 뒤 버클" decoding="async"></span><span class="k">Circuit 008</span><span class="n">Heavy Is The Head</span><span class="d">2026 · 6 looks</span></a></li>
 <li class="ent"><a href="/lookbook/archive-revisited/"><span class="cv lk"><img src="/assets/look/lb-airstrip-t-back-800.webp" srcset="/assets/look/lb-airstrip-t-back-800.webp 800w, /assets/look/lb-airstrip-t-back.webp 1600w" sizes="(min-width:46rem) 22rem, 50vw" width="1600" height="2000" alt="해 질 녘 활주로 한가운데 선 뒷모습. 등의 주황 활주로 선이 바닥의 중앙선과 이어진다" decoding="async"></span><span class="k">2018 – 2020</span><span class="n">Archive Revisited</span><span class="d">2026 · 15 looks</span></a></li>
