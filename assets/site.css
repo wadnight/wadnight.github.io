@@ -20,6 +20,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:var(--fg);color:var(--bg);padding:.6rem 1rem;z-index:99}
 .skip:focus{left:0}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cap{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 
 /* 머리줄: 왼쪽 메뉴·검색, 가운데 로고, 오른쪽 Pre-order */
@@ -62,7 +63,7 @@ button{font:inherit;color:inherit}
 /* 분류 한 줄 */
 .cats{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:var(--s2) var(--gut) .25rem;scroll-margin-top:var(--bar)}
 .cats::-webkit-scrollbar{display:none}
-.cat{flex:none;background:none;border:0;padding:.5rem 0;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);cursor:pointer;white-space:nowrap;text-decoration:none}
+.cat{flex:none;display:inline-flex;align-items:center;min-height:2.75rem;background:none;border:0;padding:0;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);cursor:pointer;white-space:nowrap;text-decoration:none}
 .cat:hover{color:var(--fg)}
 .cat[aria-pressed=true],.cat[aria-current=page]{color:var(--fg);box-shadow:inset 0 -1px 0 var(--signal)}
 .tools{display:flex;align-items:center;justify-content:space-between;padding:.25rem var(--gut) var(--s2)}
@@ -86,7 +87,7 @@ button{font:inherit;color:inherit}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile img.b{opacity:0;transition:opacity .22s ease}
 .card a:hover img.b,.card a:focus-visible img.b{opacity:1}
-.tag{position:absolute;z-index:1;left:.5rem;top:.5rem;background:var(--bg);color:var(--fg);padding:.26rem .4rem;font-size:.625rem;font-weight:700;letter-spacing:.04em;line-height:1}
+.tag{position:absolute;z-index:1;left:.5rem;top:.5rem;background:var(--bg);color:var(--fg);padding:.26rem .42rem;font-size:.6875rem;font-weight:700;letter-spacing:.04em;line-height:1}
 .info{display:block;padding:.7rem .25rem 0;text-align:center}
 .info .n{display:block;margin:0;font-size:.75rem;font-weight:600;letter-spacing:.06em;line-height:1.35;text-transform:uppercase}
 .info .sub{display:block;margin:.1rem 0 0;font-size:.75rem;color:var(--mute);line-height:1.35}
@@ -105,7 +106,7 @@ button{font:inherit;color:inherit}
 /* 꼬리 */
 .foot{margin-top:var(--s6);border-top:1px solid var(--rule);padding:var(--s3) var(--gut) var(--s4)}
 .foot .row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
-.foot .row a{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:.5rem 0}
+.foot .row a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 .foot .row a:hover{text-decoration:underline;text-underline-offset:.3em}
 .foot .cp{margin:var(--s2) 0 0;font-size:.6875rem;color:var(--mute);line-height:1.6}
 
@@ -156,7 +157,8 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 #qv dt{color:var(--mute);font-weight:500}
 #qv dd{margin:0;font-weight:600}
 @media (min-width:56rem){
-  #qv{width:min(60rem,94vw);height:auto;max-height:92vh;margin:auto;border:1px solid var(--rule)}
+  #qv{width:min(60rem,94vw);height:fit-content;max-height:92vh;margin:auto;border:1px solid var(--rule)}
+  #qv::backdrop{background:rgba(6,5,5,.88)}
   #qv .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto;height:auto;max-height:92vh;overflow:auto}
   #qv .bar{grid-column:1/-1}
   #qv .pw{grid-column:1;grid-row:2;max-width:none;margin:0;padding:0 0 var(--s3) var(--gut)}
@@ -202,6 +204,11 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .shots figure{margin:0}
 .shots img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:var(--raise)}
 .shots figcaption{padding:.4rem 0 0;font-size:.6875rem;color:var(--mute)}
+/* 한두 개뿐일 때는 가운데 열에 맞춘다 (피카츄3 UX) */
+.shots.few,.shots.one,.cx .grid.few{max-width:34rem;margin-left:auto;margin-right:auto}
+.shots.few,.cx .grid.few{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots.one{grid-template-columns:minmax(0,1fr)}
+.looks.one{grid-template-columns:minmax(0,34rem);justify-content:center}
 .pn{display:flex;justify-content:space-between;gap:var(--s2);margin:var(--s5) 0 0;padding:0 var(--gut)}
 .pn a{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:.5rem 0}
 .pn a:hover{color:var(--signal)}

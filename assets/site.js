@@ -61,7 +61,8 @@
   });
   var vts=$$('.vt button');
   vts.forEach(function(b){b.addEventListener('click',function(){
-    grid.classList.toggle('alt',b.dataset.v==='a');
+    var alt=b.dataset.v==='a';grid.classList.toggle('alt',alt);
+    $$('.card img[srcset]',grid).forEach(function(i){i.sizes=alt?'(min-width:44rem) 50vw, 100vw':'(min-width:68rem) 25vw, (min-width:44rem) 33vw, 50vw'});
     vts.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
   })});
 
