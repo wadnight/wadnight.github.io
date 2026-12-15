@@ -3,37 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIRCUIT 008 · HEAVY IS THE HEAD</title>
-<meta name="claude:search" content="A phone-sized QR landing page for the CIRCUIT 008 cap drop by J INDUSTRY with ENYA MUSIC. It opens with a fifteen-second film of a black guitar, a plucked string, opal thread, a crown being embroidered and a cap on a rooftop at dusk, then asks Do you want a crown. Below are real brand photos from 2018 on, slowly floating guitars with two official collaboration guitars shown large, a picker for three caps in two colours each with prices, and a sign-up form that takes a name and phone number without payment. Works like a one-page product drop.">
-<meta name="theme-color" content="#060505">
-<meta name="description" content="CIRCUIT 008 · HEAVY IS THE HEAD — J INDUSTRY × ENYA MUSIC">
+<title>J INDUSTRY — CIRCUIT 008</title>
+<meta name="claude:search" content="A phone-sized pre-order page for the CIRCUIT 008 caps by J INDUSTRY with ENYA MUSIC, on warm paper with black type. It opens with Do you want a crown and two embroidered caps, CROWN in black and SMILEY in ivory, to tap, then a pre-order button and a send-to-a-friend button that shares the pick. Below are brand photos from 2018 on, floating guitars with a film to play, a picker for three caps with prices, and a sign-up form with bank transfer.">
+<meta name="theme-color" content="#F4F1EA">
+<meta name="description" content="CROWN / SMILEY. 제이인더스트리 CIRCUIT 008 프리오더.">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CIRCUIT 008 · HEAVY IS THE HEAD">
-<meta property="og:description" content="J INDUSTRY × ENYA MUSIC · Do you want a crown?">
-<meta property="og:image" content="https://j-industry.com/008/a/og.jpg">
+<meta property="og:title" content="Do you want a crown">
+<meta property="og:description" content="CROWN / SMILEY. 제이인더스트리 CIRCUIT 008 프리오더.">
+<meta property="og:image" content="https://j-industry.com/008/a/og-invite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://j-industry.com/008">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="a/icon.png">
 <link rel="apple-touch-icon" href="a/icon.png">
-<link rel="preload" href="a/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/hero-look.webp" as="image">
+<link rel="preload" href="a/d-emb-crown-black.webp" as="image">
 <style>
 @font-face{font-family:'Archivo008';src:url(a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-/* 검은 방에 빛 하나: 검정 바탕, 진짜 자수 왕관과 진짜 기록 사진이 주인공. 주황은 누를 곳에만, 오팔은 가는 선에만. 한 줄 세로 흐름. */
+/* 12/15 초이 안: 종이 바탕에 먹색 글자, 모자 사진이 주인공. 누를 곳은 먹색, 고른 표시만 벽돌색. 오픈 영상만 예전 검정 그대로(#film) */
 :root{
-  --ink:#060505;        /* 바탕 */
-  --coal:#121010;       /* 한 단 올라온 면 */
-  --paper:#F3EFE7;      /* 글자 */
-  --dim:#9C958B;        /* 흐린 글자 */
-  --line:rgba(243,239,231,.16);
-  --signal:#F36229;     /* J INDUSTRY 주황(브랜드 배너에서 딴 값) */
-  --dusk:#0C1230;       /* 17:00 하늘 */
-  --opal:linear-gradient(90deg,#27d6c4,#6f7bff 34%,#c05cff 58%,#ff7a3c 82%,#ffd25c);
-  --display:'Archivo008','Helvetica Neue',Arial,sans-serif;
+  --ink:#F4F1EA;        /* 바탕(종이) */
+  --coal:#EAE5DB;       /* 한 단 내려앉은 면 */
+  --paper:#191917;      /* 글자(먹) */
+  --dim:#5D5953;        /* 흐린 글자 */
+  --line:#BDB7AD;
+  --signal:#191917;     /* 누르는 곳 */
+  --accent:#B73918;     /* 고른 표시 · 오류 */
+  --display:Arial,'Helvetica Neue',Helvetica,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --body:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
   --pad:1.25rem;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{background:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -41,45 +42,59 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);f
 main{max-width:27.5rem;margin:0 auto;overflow:hidden;position:relative}
 img{max-width:100%;display:block}
 h1,h2,p{margin:0}
-h1,h2{font-family:var(--display);font-stretch:112%;font-weight:800;letter-spacing:-.01em;line-height:.98;text-wrap:balance}
+h1,h2{font-family:var(--display);font-weight:900;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--paper);outline-offset:3px}
-.eyebrow{font-family:var(--display);font-stretch:100%;font-weight:600;font-size:.6875rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.eyebrow{font:700 .75rem/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--dim)}
 .info{font-size:.8125rem;color:var(--dim)}
 .links a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .35rem}
-.hair{height:1px;border:0;margin:0;background:var(--opal);opacity:.75}
+.hair{height:1px;border:0;margin:0;background:var(--line)}
 
 /* 누르는 것 */
 .cta,.ghost{display:flex;align-items:center;justify-content:center;min-height:3.375rem;padding:0 1.25rem;border-radius:0;font-family:var(--body);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;width:100%}
-.cta{background:var(--signal);color:#120703}
-.cta:active{filter:brightness(.9)}
+.cta{background:var(--signal);color:var(--ink)}
+.cta:active{opacity:.86}
 .cta[disabled]{opacity:.55}
-.ghost{background:transparent;border-color:var(--line);color:var(--paper)}
+.ghost{background:transparent;border-color:var(--paper);color:var(--paper)}
 
 /* 윗줄: 협업 로고와 조용한 서명 */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.125rem var(--pad) .875rem}
 .bar img{height:.8125rem;width:auto}
 .bar span{font-family:var(--display);font-weight:600;font-size:.6875rem;letter-spacing:.14em;color:var(--signal);font-variant-numeric:tabular-nums}
 
-/* 첫 화면: CROWN 블랙 착용 룩북 컷이 배경 (12/12 17:3x 지우 "첫 모자 사진 별로" → 교체, 이전 a/hero.webp 보관) */
-#open{position:relative;min-height:min(100svh,46rem);display:flex;flex-direction:column;background:var(--ink);overflow:hidden}
-#open .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:breathe 16s ease-in-out infinite alternate}
-@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
-#open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,5,.72) 0%,rgba(6,5,5,0) 16%,rgba(6,5,5,0) 52%,rgba(6,5,5,.86) 78%,var(--ink) 100%);pointer-events:none}
-#open>*:not(.bg){position:relative;z-index:1}
-#open .gap{flex:1;min-height:19rem}
-#open .txt{padding:0 var(--pad) 1.5rem;display:flex;flex-direction:column;gap:.875rem}
-#open h1{font-size:clamp(2.5rem,12.4vw,3.375rem)}
-#open .sub{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;color:var(--paper);opacity:.8}
-.eight{display:inline-block;animation:eight 9s ease-in-out infinite;transform-origin:50% 52%}
-@keyframes eight{0%,38%{transform:rotate(0)}50%,88%{transform:rotate(90deg)}100%{transform:rotate(180deg)}}
-#open .act{display:flex;gap:.5rem;margin-top:.25rem}
-#open .re{flex:0 0 3.375rem;height:3.375rem;border:1px solid var(--line);background:rgba(6,5,5,.4);display:flex;align-items:center;justify-content:center}
-#open .re svg{width:.875rem;height:1rem}
-#open .when{display:flex;justify-content:space-between;gap:1rem;padding:.875rem var(--pad) 1.125rem;border-top:1px solid var(--line)}
-#open .when b{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+/* 첫 화면: 초이 안 그대로 (12/15 18:07 지우 "이렇게 · 초이가 한 건데") */
+#invite{padding:0 var(--pad);background:var(--ink)}
+#invite::after{content:"";display:block;height:1px;margin-top:2rem;background:var(--paper)}
+#invite .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--paper)}
+#invite .brand{font-family:var(--display);font-size:1.14rem;font-weight:900;letter-spacing:-.055em}
+#invite .brand sup{font-size:.6em;margin-left:2px}
+#invite .top a,#invite .eb{font:700 .78rem/1.4 var(--mono);letter-spacing:.045em}
+#invite .top a{display:inline-flex;align-items:center;min-height:2.75rem;text-underline-offset:4px}
+#invite .hero{padding:clamp(1.7rem,7vw,2.9rem) 0 .95rem}
+#invite .eb{display:flex;justify-content:space-between;gap:.5rem}
+#invite .eb span{color:var(--dim)}
+#invite h1{margin:1.0625rem 0 .875rem;font:900 clamp(3.2rem,14.5vw,4.2rem)/.85 var(--display);letter-spacing:-.078em}
+#invite .friend{font:700 .875rem/1.4 var(--mono);color:var(--accent)}
+#invite .friend[hidden]{display:none}
+#invite .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#invite .model{display:block;min-width:0;padding:0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left}
+#invite .model img{width:100%;height:auto;aspect-ratio:4/4.65;object-fit:cover;background:var(--coal)}
+#invite .cap{display:flex;align-items:center;justify-content:space-between;padding:.625rem 2px;font:700 .92rem/1.4 var(--mono)}
+#invite .mark{width:13px;height:13px;border:1px solid var(--dim);border-radius:50%}
+#invite .model[aria-pressed=true]{border-bottom-color:var(--paper)}
+#invite .model[aria-pressed=true] .mark{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--ink)}
+#invite .note{margin:.4375rem 0 1rem;font-size:.76rem;color:var(--dim)}
+#invite .btns{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#invite .act{display:flex;align-items:center;justify-content:center;width:100%;min-height:3rem;padding:.5rem;border:1px solid var(--paper);border-radius:0;background:transparent;color:var(--paper);font-weight:700;font-size:.9rem;text-align:center;text-decoration:none}
+#invite .pri{background:var(--paper);color:var(--ink)}
+#invite .sharep{margin-top:.875rem;padding:.75rem 0 0;border-top:1px solid var(--line);font-size:.88rem}
+#invite .sharep[hidden]{display:none}
+#invite textarea{display:block;width:100%;margin:.5rem 0;padding:.5rem;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--paper);font:inherit;font-size:1rem;resize:vertical}
+#invite .st{color:var(--dim);font-size:.83rem}
+#invite .st:not(:empty){margin-top:.5625rem}
+#enya .film{align-self:flex-start;width:auto;min-height:2.75rem;padding:0 1rem;font-size:.875rem}
 
 /* 걸어온 길: 진짜 기록 */
 #path{padding:3.5rem 0 3rem;background:var(--ink)}
@@ -89,7 +104,7 @@ a{color:inherit}
 .reel::-webkit-scrollbar{display:none}
 .reel figure{margin:0;flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;gap:.5rem;min-width:0}
 .reel img{height:auto;width:auto;max-height:19rem;max-width:20.5rem;background:var(--coal)}
-.reel figcaption{font-family:var(--display);font-weight:600;font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);max-width:13rem;min-height:1.875rem}
+.reel figcaption{font-family:var(--mono);font-weight:700;font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);max-width:13rem;min-height:1.875rem}
 .reelnav{display:flex;gap:.5rem;padding:1rem var(--pad) 0}
 .reelnav button{width:2.75rem;height:2.75rem;border:1px solid var(--line);background:transparent;font-size:1.125rem;line-height:1}
 
@@ -116,20 +131,20 @@ a{color:inherit}
 #worn .src{padding:1rem var(--pad) 0}
 
 /* ENYA: 기타가 두둥실 */
-#enya{position:relative;padding:3rem 0 0;background:radial-gradient(90% 55% at 50% 58%,rgba(47,60,140,.32),rgba(6,5,5,0) 70%),var(--ink)}
+#enya{position:relative;padding:3rem 0 0;background:var(--ink)}
 #enya header{padding:0 var(--pad);display:flex;flex-direction:column;gap:.75rem}
 #enya header img{width:min(86%,20rem);height:auto}
 .float{position:relative;height:34rem;margin-top:.5rem}
-.float img{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:auto;max-width:none;transform:rotate(var(--r0));animation:drift var(--d) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 0 .375rem rgba(150,170,255,.24)) drop-shadow(0 1.25rem 1.5rem rgba(0,0,0,.7));will-change:transform}
+.float img{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:auto;max-width:none;transform:rotate(var(--r0));animation:drift var(--d) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 1rem 1.25rem rgba(25,25,23,.22));will-change:transform}
 @keyframes drift{from{transform:translate3d(0,0,0) rotate(var(--r0))}to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r1))}}
-.float .back{opacity:.5;filter:blur(1.5px) drop-shadow(0 1rem 1.25rem rgba(0,0,0,.7))}
+.float .back{opacity:.45;filter:blur(1.5px) drop-shadow(0 .75rem 1rem rgba(25,25,23,.16))}
 
 /* ENYA × EVANGELION: 공식 콜라보 기타 두 대. 빛은 기타 색에서 온다 */
 .eva{position:relative;padding:2.25rem 0 2.5rem;overflow:hidden}
 .eva>.eyebrow,.eva>.info{padding:0 var(--pad)}
 .eva .duo{position:relative;height:29rem;margin:.75rem 0 .25rem}
-.eva .duo::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 46% at 29% 44%,rgba(104,74,214,.44),transparent 72%),radial-gradient(24% 24% at 29% 74%,rgba(90,255,150,.16),transparent 72%),radial-gradient(42% 46% at 72% 52%,rgba(214,52,36,.4),transparent 72%)}
-.eva .duo img{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:auto;max-width:none;transform:rotate(var(--r0));animation:drift var(--d) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 1.25rem 1.5rem rgba(0,0,0,.7));will-change:transform}
+.eva .duo::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 46% at 29% 44%,rgba(104,74,214,.14),transparent 72%),radial-gradient(42% 46% at 72% 52%,rgba(214,52,36,.12),transparent 72%)}
+.eva .duo img{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:auto;max-width:none;transform:rotate(var(--r0));animation:drift var(--d) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 1rem 1.25rem rgba(25,25,23,.24));will-change:transform}
 .eva dl{margin:0;padding:0 var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .eva dt{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase}
 .eva dd{margin:.125rem 0 0;font-size:.75rem;color:var(--dim)}
@@ -140,16 +155,16 @@ a{color:inherit}
 #crown header{padding:0 var(--pad);margin-bottom:1.25rem;display:flex;flex-direction:column;gap:.75rem}
 #crown h2.lead{font-size:2rem}
 .models{display:flex;margin:0 var(--pad);border-bottom:1px solid var(--line)}
-.models button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.875rem 0;font-family:var(--display);font-stretch:108%;font-weight:700;font-size:.8125rem;letter-spacing:.14em;color:var(--dim)}
+.models button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.875rem 0;font:700 .8125rem/1.2 var(--mono);letter-spacing:.06em;color:var(--dim)}
 .models button[aria-pressed=true]{color:var(--paper);border-bottom-color:var(--signal)}
 .stage{margin:1.25rem var(--pad) 0;aspect-ratio:4/5;background:#DCD6D2;position:relative;overflow:hidden}
 .shots{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .shots::-webkit-scrollbar{display:none}
 .shots img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
-.stage .mock,.stage .cnt{position:absolute;top:.625rem;padding:.25rem .5rem;background:rgba(6,5,5,.72);color:var(--paper);font-size:.6875rem;font-weight:700;line-height:1.2;pointer-events:none}
+.stage .mock,.stage .cnt{position:absolute;top:.625rem;padding:.25rem .5rem;background:rgba(25,25,23,.8);color:#F4F1EA;font-size:.6875rem;font-weight:700;line-height:1.2;pointer-events:none}
 .stage .mock{left:.625rem}
 .stage .cnt{right:.625rem;font-variant-numeric:tabular-nums}
-.stage .sn{position:absolute;top:50%;width:2.75rem;height:2.75rem;margin-top:-1.375rem;border:0;background:rgba(6,5,5,.5);font-size:1.125rem;line-height:1}
+.stage .sn{position:absolute;top:50%;width:2.75rem;height:2.75rem;margin-top:-1.375rem;border:0;background:rgba(244,241,234,.78);color:#191917;font-size:1.125rem;line-height:1}
 .stage .sn.pv{left:0}
 .stage .sn.nx{right:0}
 .stage .sn[disabled]{opacity:.25}
@@ -161,18 +176,18 @@ a{color:inherit}
 .thumbs button[aria-pressed=true] img{opacity:1;outline:2px solid var(--paper);outline-offset:-2px}
 .thumbs.six{grid-template-columns:repeat(6,1fr)}
 /* 360도 돌려 보기 (12/13). 위는 정사각 사진, 아래는 돌리는 막대. 터치로 옆으로 넘기는 동작과 겹치지 않게 막대로만 돌린다 */
-.shots .spin{flex:0 0 100%;width:100%;height:100%;display:flex;flex-direction:column;background:#060505;scroll-snap-align:center;scroll-snap-stop:always}
+.shots .spin{flex:0 0 100%;width:100%;height:100%;display:flex;flex-direction:column;background:var(--coal);scroll-snap-align:center;scroll-snap-stop:always}
 .shots .spin img{flex:none;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:none;scroll-snap-stop:normal;-webkit-user-select:none;user-select:none}
 @media (hover:hover){.shots .spin img{cursor:grab}.shots .spin.drag img{cursor:grabbing}.stage .spin .ctl{padding:0 3.5rem}.stage.on-spin .sn{top:auto;bottom:calc(12.5% - 1.375rem);margin-top:0;background:none}}
 .spin .ctl{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:0 1.25rem}
 .spin input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:2.75rem;margin:0;background:none;touch-action:none;cursor:ew-resize}
-.spin input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#F36229 var(--p,0%),rgba(243,239,231,.28) var(--p,0%))}
-.spin input[type=range]::-moz-range-track{height:2px;background:rgba(243,239,231,.28)}
-.spin input[type=range]::-moz-range-progress{height:2px;background:#F36229}
-.spin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1.5rem;height:1.5rem;margin-top:calc(-.75rem + 1px);border:0;border-radius:50%;background:#F36229}
-.spin input[type=range]::-moz-range-thumb{width:1.5rem;height:1.5rem;border:0;border-radius:50%;background:#F36229}
-.spin input[type=range]:focus-visible{outline:2px solid #F3EFE7;outline-offset:2px}
-.spin .hint{display:flex;justify-content:space-between;margin:0;font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9C958B;line-height:1.2;font-variant-numeric:tabular-nums}
+.spin input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#191917 var(--p,0%),rgba(25,25,23,.2) var(--p,0%))}
+.spin input[type=range]::-moz-range-track{height:2px;background:rgba(25,25,23,.2)}
+.spin input[type=range]::-moz-range-progress{height:2px;background:#191917}
+.spin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1.5rem;height:1.5rem;margin-top:calc(-.75rem + 1px);border:0;border-radius:50%;background:#191917}
+.spin input[type=range]::-moz-range-thumb{width:1.5rem;height:1.5rem;border:0;border-radius:50%;background:#191917}
+.spin input[type=range]:focus-visible{outline:2px solid #191917;outline-offset:2px}
+.spin .hint{display:flex;justify-content:space-between;margin:0;font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);line-height:1.2;font-variant-numeric:tabular-nums}
 .mockn{padding:.5rem var(--pad) 0}
 .fold{border-top:1px solid var(--line)}
 .fold details{border-bottom:1px solid var(--line)}
@@ -204,7 +219,7 @@ a{color:inherit}
 .inbox{display:flex;flex-direction:column;gap:.625rem;padding-top:.25rem}
 .inbox ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 .inbox li{display:flex;flex-direction:column;gap:.375rem;min-width:0}
-.inbox img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#111;border-radius:.125rem}
+.inbox img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--coal);border-radius:.125rem}
 .inbox span{font-size:.75rem;line-height:1.35;color:var(--dim)}
 
 /* 신청 */
@@ -216,8 +231,8 @@ form[hidden],.done[hidden],.prev[hidden]{display:none}
 .f{display:flex;flex-direction:column;gap:.375rem}
 .f>label,.f>span{font-size:.8125rem;font-weight:600;color:var(--dim)}
 .f input{height:3.25rem;padding:0 .875rem;background:var(--ink);border:1px solid var(--line);border-radius:0;font-size:1.0625rem;width:100%}
-.f input::placeholder{color:#5f5a54}
-[aria-invalid=true]{border-color:var(--signal)!important;outline-color:var(--signal)}
+.f input::placeholder{color:#9A948B}
+[aria-invalid=true]{border-color:var(--accent)!important;outline-color:var(--accent)}
 .qty{display:grid;grid-template-columns:3.25rem 1fr 3.25rem;border:1px solid var(--line);background:var(--ink)}
 .qty button{height:3.25rem;background:none;border:0;font-size:1.25rem}
 .qty output{display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
@@ -226,7 +241,7 @@ form[hidden],.done[hidden],.prev[hidden]{display:none}
 .ok{padding:0 .875rem}
 .all input,.ok input{flex:0 0 1.375rem;width:1.375rem;height:1.375rem;margin:.0625rem 0 0;accent-color:var(--signal)}
 .ok small{display:block;margin-top:.25rem;font-weight:400;font-size:.75rem;line-height:1.5;color:var(--dim)}
-.msg{min-height:1.25rem;font-size:.875rem;font-weight:600;color:var(--signal)}
+.msg{min-height:1.25rem;font-size:.875rem;font-weight:600;color:var(--accent)}
 .done{display:flex;flex-direction:column;gap:.75rem;padding:1.25rem;border:1px solid var(--line);background:var(--ink)}
 .done p:first-child{font-weight:700;font-size:1.125rem}
 .pay{display:flex;flex-direction:column;gap:.4rem;padding:.875rem 0;border-block:1px solid var(--line)}
@@ -235,10 +250,11 @@ form[hidden],.done[hidden],.prev[hidden]{display:none}
 .pay .acct{font-family:var(--display);font-weight:700;font-size:1.0625rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .pay .copy{align-self:flex-start;min-height:2.5rem;padding:0 1rem;font-size:.8125rem}
 footer{padding:1.5rem var(--pad) 2.5rem;display:flex;flex-direction:column;gap:.75rem;background:var(--coal);border-top:1px solid var(--line)}
-footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
+footer img{height:.75rem;width:auto;align-self:flex-start}
 
 /* 들어가는 문 · 영상 */
 #gate,#film{position:fixed;inset:0;z-index:20;background:var(--ink);display:flex;align-items:center;justify-content:center}
+#film{--ink:#060505;--coal:#121010;--paper:#F3EFE7;--dim:#9C958B;--line:rgba(243,239,231,.16);--display:'Archivo008','Helvetica Neue',Arial,sans-serif;color:var(--paper);color-scheme:dark}
 #gate[hidden],#film[hidden]{display:none}
 #gate .in{width:100%;max-width:27.5rem;height:100%;display:flex;flex-direction:column;justify-content:space-between}
 #gate .mid{padding:0 var(--pad);display:flex;flex-direction:column;gap:.75rem}
@@ -280,17 +296,6 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 </style>
 </head>
 <body>
-<div id="gate" hidden>
-<div class="in">
-<div class="bar"><img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC"><span>10:22</span></div>
-<div class="mid"><p>CIRCUIT 008</p><p class="eyebrow">Heavy is the head</p></div>
-<div class="btns">
-<button class="cta" type="button" data-enter="1">Play with sound</button>
-<button class="ghost" type="button" data-enter="0">Play muted</button>
-<a class="skip" href="#crown" data-skip>Skip to pre-order</a>
-</div>
-</div>
-</div>
 <div id="film" aria-label="오픈 영상" hidden>
 <div class="frame">
 <div class="still"><img src="a/crown.webp" alt=""></div>
@@ -303,17 +308,21 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 </div>
 </div>
 <main>
-<section id="open">
-<img class="bg" src="a/hero-look.webp" width="959" height="1232" alt="고가도로 밑 밤거리에서 CROWN 블랙 모자를 쓴 남자. 가죽 재킷, 플래시 사진">
-<div class="bar"><img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC"><span>10:22</span></div>
-<hr class="hair">
-<div class="gap"></div>
-<div class="txt">
-<h1>Do you want<br>a crown?</h1>
-<p class="sub eyebrow"><span>CIRCUIT 00<span class="eight">8</span></span><span>·</span><span>Heavy is the head</span></p>
-<div class="act"><button class="re" type="button" data-replay aria-label="오픈 영상 다시 보기"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="#F3EFE7"/></svg></button><a class="cta" href="#crown">Choose a cap</a></div>
+<section id="invite" aria-labelledby="t-inv">
+<header class="top"><span class="brand">J INDUSTRY<sup>®</sup></span><a href="#crown">PRE-ORDER</a></header>
+<div class="hero">
+<div class="eb">CIRCUIT 008 <span>HEAVY IS THE HEAD</span></div>
+<h1 id="t-inv">Do you want<br>a crown</h1>
+<p class="friend" hidden></p>
 </div>
-<div class="when"><span class="eyebrow">Between dog and wolf</span><b>17:00</b></div>
+<div class="pair" role="group" aria-label="모자 디자인 고르기">
+<button class="model" type="button" data-pick="crown" aria-pressed="false"><img src="a/d-emb-crown-black.webp" width="880" height="1100" alt="블랙 볼캡의 왕관 자수 시안" fetchpriority="high"><span class="cap"><strong>CROWN</strong><span class="mark" aria-hidden="true"></span></span></button>
+<button class="model" type="button" data-pick="smiley" aria-pressed="false"><img src="a/d-emb-smiley-ivory.webp" width="880" height="1100" alt="아이보리 볼캡의 스마일리 자수 시안"><span class="cap"><strong>SMILEY</strong><span class="mark" aria-hidden="true"></span></span></button>
+</div>
+<p class="note">제품 이미지: 디자인 시안</p>
+<div class="btns"><a class="act pri" href="#crown" data-go>프리오더 보기</a><button class="act" type="button" data-share>친구에게 보내기</button></div>
+<div class="sharep" hidden><label for="fw">카톡이나 DM에 붙여넣기</label><textarea id="fw" readonly rows="4"></textarea><button type="button" class="act" data-copy>문구와 링크 복사</button></div>
+<p class="st" role="status"></p>
 </section>
 
 <section id="path">
@@ -339,7 +348,8 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <section id="enya">
 <header>
 <p class="eyebrow">Circuit 008</p>
-<h2><img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC"></h2>
+<h2><img src="a/lock-ink.svg" alt="J INDUSTRY × ENYA MUSIC"></h2>
+<button class="ghost film" type="button" data-replay>Play the film</button>
 </header>
 <div class="float" aria-hidden="true">
 <img class="back" src="a/g2-x4pro.webp" alt="" style="--x:5%;--y:1.25rem;--h:12rem;--r0:-14deg;--r1:-8deg;--dx:.9rem;--dy:1.4rem;--d:13s;--dl:-3s">
@@ -406,7 +416,7 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
 <div class="done" hidden tabindex="-1"><p>신청이 접수됐어요.</p><p class="got" data-out="got"></p><div class="pay" data-out="pay"></div><button class="ghost" type="button" data-more>다른 모자도 신청하기</button></div>
 </section>
 <footer>
-<img src="a/lock.svg" alt="J INDUSTRY × ENYA MUSIC">
+<img src="a/lock-ink.svg" alt="J INDUSTRY × ENYA MUSIC">
 <p class="info">Contact: Instagram @jindustry8</p>
 <p class="info links"><a href="/">Store</a> / <a href="/archive/">Archive</a> / <a href="/lookbook/">Lookbook</a></p>
 </footer>
@@ -716,15 +726,42 @@ footer img{height:.75rem;width:auto;opacity:.8;align-self:flex-start}
   snd.addEventListener('click', function () { var v = $('video', film); if (!v) return; v.muted = !v.muted; sndLabel(); });
   $('.next', film).addEventListener('click', endFilm);
   re.addEventListener('click', function () { playFilm(true); });
-  var deep = /^#(crown|apply|path|enya)$/.test(location.hash);
-  if (!reduce && !deep) {
-    if (FILM) {
-      gate.hidden = false; lock(true);
-      $$('[data-enter]', gate).forEach(function (b) { b.addEventListener('click', function () { gate.hidden = true; playFilm(b.dataset.enter === '1'); }); });
-      $('[data-skip]', gate).addEventListener('click', function () { gate.hidden = true; lock(false); });
-    } else { playFilm(false); }
-  }
+  // 12/15 18:07 초이 안: 들어올 때 문(소리 켜기)·자동 영상은 뺌. 영상은 ENYA 칸의 Play the film 버튼으로만 봄
   if (reduce) re.hidden = true;
+
+  // ───────── 첫 화면 (12/15 18:07 지우 "이렇게 · 초이가 한 건데": 초이 안 그대로) ─────────
+  // 모자를 누르면 아래 주문 칸도 그 모자·그 색으로 맞춰 둠. 친구에게 보낼 때는 고른 모자를 ?from= 으로 실어 보냄
+  (function () {
+    var INV = { crown: { name: 'CROWN', color: 'black' }, smiley: { name: 'SMILEY', color: 'ivory' } };
+    var has = function (k) { return Object.prototype.hasOwnProperty.call(INV, k); };
+    var box = $('#invite'); if (!box) return;
+    var picks = $$('[data-pick]', box), go = $('[data-go]', box), panel = $('.sharep', box), field = $('#fw'), st = $('.st', box), cur = null, TEXT = 'Do you want a crown';
+    function url() { return location.origin + location.pathname + (cur ? '?from=' + cur : ''); }
+    function fill() { field.value = TEXT + '\n' + url(); panel.hidden = false; return field; }
+    function choose(k) {
+      cur = cur === k ? null : k;
+      Array.prototype.forEach.call(picks, function (b) { b.setAttribute('aria-pressed', String(b.dataset.pick === cur)); });
+      go.textContent = cur ? INV[cur].name + ' 프리오더' : '프리오더 보기';
+      if (cur) { setModel(cur); pick.color = INV[cur].color; render(); }
+      st.textContent = '';
+      if (!panel.hidden) fill();
+    }
+    Array.prototype.forEach.call(picks, function (b) { b.addEventListener('click', function () { choose(b.dataset.pick); }); });
+    $('[data-share]', box).addEventListener('click', function () {
+      if (typeof navigator.share === 'function') {
+        navigator.share({ text: TEXT, url: url() }).catch(function (e) { if (!e || e.name !== 'AbortError') fill().focus(); });
+        return;
+      }
+      fill().focus();
+    });
+    $('[data-copy]', box).addEventListener('click', function () {
+      var f = fill(), done = function (ok) { st.textContent = ok ? '복사했어요.' : '선택된 문구를 길게 눌러 복사하세요.'; };
+      var legacy = function () { f.focus(); f.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f.value).then(function () { done(true); }, legacy); else legacy();
+    });
+    var from = null; try { from = new URLSearchParams(location.search).get('from'); } catch (e) {}
+    if (has(from)) { var fr = $('.friend', box); fr.textContent = '친구의 선택: ' + INV[from].name; fr.hidden = false; choose(from); }
+  })();
 }
 </script>
 </body>
