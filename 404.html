@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>J INDUSTRY | COMING SOON</title>
+<meta name="description" content="J INDUSTRY. COMING SOON.">
+<meta name="theme-color" content="#060505">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="J INDUSTRY">
+<meta property="og:title" content="J INDUSTRY">
+<meta property="og:description" content="COMING SOON">
+<meta property="og:url" content="https://j-industry.com/">
+<meta property="og:image" content="https://j-industry.com/cs/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/008/a/icon.png">
+<link rel="apple-touch-icon" href="/008/a/icon.png">
+<link rel="preload" as="image" href="/cs/poster.jpg">
+<style>
+/* Coming-soon gate, 2026-12-15. Type and line sit in the free band under the film's own titles
+   (80% to 100% of the frame), split by the golden ratio: text at 87.6%, line at 92.4%. */
+@font-face{font-family:'ArchivoCS';src:url(/cs/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#060505;--ink:#edeae2;--w:min(100vw,56.25vh)}
+@supports (height:1dvh){:root{--w:min(100vw,56.25dvh)}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.st{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.f{position:relative;flex:none;width:var(--w);height:calc(var(--w)*16/9);overflow:hidden;background:var(--bg) url(/cs/poster.jpg) center/cover no-repeat}
+.f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.f video::-webkit-media-controls,.f video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.f::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:26%;background:linear-gradient(to top,rgba(6,5,5,.68),rgba(6,5,5,.36) 46%,rgba(6,5,5,0));pointer-events:none}
+.b{position:absolute;z-index:2;left:50%;top:87.6%;transform:translate(-50%,-50%);font:600 max(9px,calc(var(--w)*.033))/1 'ArchivoCS',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-stretch:112%;pointer-events:none}
+.cs{margin:0 -.38em 0 0;letter-spacing:.38em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 calc(var(--w)*.03) rgba(6,5,5,.5)}
+.ld{position:absolute;left:0;right:0;top:calc(50% + var(--w)*.0853);height:max(1px,calc(var(--w)*.0026));background:rgba(237,234,226,.24);overflow:hidden}
+.ld i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.snd{--i:max(18px,calc(var(--w)*.042));position:absolute;z-index:3;right:calc(6.5% - 13px);top:87.6%;transform:translateY(-50%);width:calc(var(--i) + 26px);height:calc(var(--i) + 26px);padding:13px;margin:0;border:0;background:none;color:var(--ink);opacity:.84;cursor:pointer}
+.snd svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.snd .on{display:none}
+.snd[aria-pressed="true"] .on{display:inline}
+.snd[aria-pressed="true"] .off{display:none}
+.snd:focus-visible{outline:1px solid var(--ink);outline-offset:-6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ld{display:none}}
+</style>
+</head>
+<body>
+<div class="st">
+<main class="f" id="f">
+<h1 class="sr">J INDUSTRY</h1>
+<video id="v" autoplay muted loop playsinline preload="auto" poster="/cs/poster.jpg" disablepictureinpicture disableremoteplayback tabindex="-1" aria-label="J INDUSTRY and ENYA MUSIC, CIRCUIT 008 film">
+<source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JTualrFZBvZGPXtTRWkOpihaEm/cb02347f-3255-4095-b9fc-c90e91c04471.mp4" type="video/mp4" media="(min-width:820px) and (min-height:600px)">
+<source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JTualrFZBvZGPXtTRWkOpihaEm/fbb8faa2-f079-4aae-ba31-753921e86bd3.mp4" type="video/mp4">
+</video>
+<div class="b"><p class="cs">Coming soon</p><div class="ld" aria-hidden="true"><i id="b"></i></div></div>
+<button class="snd" id="s" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path class="off" d="M15.5 9.5l5 5m0-5l-5 5"/><path class="on" d="M15 9a4.2 4.2 0 010 6M17.6 6.6a7.6 7.6 0 010 10.8"/></svg></button>
+</main>
+</div>
+<script>
+(function(){
+var v=document.getElementById('v'),b=document.getElementById('b'),s=document.getElementById('s');
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function tick(){if(v.duration>0)b.style.transform='scaleX('+Math.min(1,v.currentTime/v.duration).toFixed(4)+')';requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+s.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;s.setAttribute('aria-pressed',v.muted?'false':'true');play()});
+document.addEventListener('click',play);
+document.addEventListener('touchend',play,{passive:true});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)play()});
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)v.pause();else play();
+})();
+</script>
+</body>
+</html>
