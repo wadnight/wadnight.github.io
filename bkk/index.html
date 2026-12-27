@@ -80,17 +80,18 @@ button,a{font:inherit;color:inherit}
 .banner button{margin-top:8px;min-height:2.6rem;padding:0 .9rem;border:0;border-radius:10px;background:var(--signal);color:#120703;font-weight:800}
 
 .homebtn{
-  position:absolute;z-index:520;left:12px;right:76px;
+  position:absolute;z-index:520;left:12px;right:92px;
   bottom:calc(var(--sheet-h) + 12px + var(--safe-b));
   min-height:3.35rem;border:0;border-radius:16px;
   background:var(--signal);color:#120703;font-size:1.02rem;font-weight:800;
   box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;
 }
-.fabs{position:absolute;z-index:530;right:10px;bottom:calc(var(--sheet-h) + 12px + var(--safe-b));display:flex;flex-direction:column;gap:8px}
+.fabs{position:absolute;z-index:530;right:8px;bottom:calc(var(--sheet-h) + 12px + var(--safe-b));display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .fab{
-  width:3.6rem;min-height:3.35rem;border:0;border-radius:16px;
+  width:4.6rem;min-height:3.35rem;border:0;border-radius:16px;
   background:rgba(18,16,16,.94);color:var(--fg);box-shadow:0 6px 18px rgba(0,0,0,.35);
-  display:grid;place-items:center;cursor:pointer;font-size:.62rem;font-weight:800;line-height:1.1;padding:.35rem .2rem;
+  display:grid;place-items:center;cursor:pointer;font-size:.68rem;font-weight:800;line-height:1.15;padding:.3rem .25rem;
+  white-space:nowrap;
 }
 .fab[aria-pressed=true]{background:var(--me);color:#fff}
 .fab svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -214,7 +215,7 @@ button,a{font:inherit;color:inherit}
 
 <div class="banner" id="locbanner" hidden>
   <strong>위치 권한이 꺼져 있습니다</strong>
-  설정 → 개인정보 보호 및 보안 → 위치 서비스에서 Safari를 허용해 주세요. 지금은 호텔 기준입니다.
+  설정 &gt; Safari &gt; 위치 에서 허용해 주세요. 지금은 호텔 기준입니다.
   <button type="button" id="locretry">다시 시도</button>
 </div>
 
@@ -225,7 +226,7 @@ button,a{font:inherit;color:inherit}
     내 위치
   </button>
   <button class="fab" id="hotelbtn" type="button" aria-label="호텔로">호텔로</button>
-  <button class="fab" id="fitbtn" type="button" aria-label="전체 보기">전체<br>보기</button>
+  <button class="fab" id="fitbtn" type="button" aria-label="전체 보기">전체 보기</button>
 </div>
 
 <section class="sheet" id="sheet" data-snap="peek">
@@ -533,7 +534,7 @@ function openPlace(i){
       '<a class="gmaps" href="'+gmapsUrl(p,'walking')+'" data-app="'+gmapsApp(p,'walking')+'">길찾기</a>'+
       '<a class="grab" href="'+grabUrl(p)+'" target="_blank" rel="noopener">Grab 열기</a>'+
     '</div>'+
-    '<div class="actions"><button class="copy" type="button" id="copyplace">복사(주소)</button>'+
+    '<div class="actions"><button class="copy" type="button" id="copyplace">주소 복사</button>'+
     '<button class="copy" type="button" id="backlist">목록</button></div>'+links+'</div>';
   setSnap(document.getElementById('sheet').dataset.snap==='peek' ? 'half' : document.getElementById('sheet').dataset.snap);
   follow=false;
@@ -556,7 +557,7 @@ function updateStatus(){
   var mm=parts.find(function(p){ return p.type==='minute'; }).value;
   var m=hav(user.lat,user.lng,HOTEL.lat,HOTEL.lng);
   var dir=dirKo(bearing(user.lat,user.lng,HOTEL.lat,HOTEL.lng));
-  el.textContent='내 위치 정확도 ±'+Math.round(user.acc||0)+'m · 마지막 갱신 '+hh+':'+mm+' · 호텔까지 '+fmtDist(m)+' · '+dir;
+  el.textContent='위치 정확도 ±'+Math.round(user.acc||0)+'m · 갱신 '+hh+':'+mm+' · 호텔까지 '+fmtDist(m);
 }
 function drawMe(){
   if(!user) return;
@@ -646,7 +647,7 @@ function showRouteCard(){
       '<a class="grab" href="'+grabUrl(HOTEL)+'" target="_blank" rel="noopener">Grab으로 숙소</a>'+
     '</div>'+
     '<button class="wide copy" type="button" id="showthai" style="width:100%;margin-top:.5rem">기사님께 보여주기</button>'+
-    '<div class="thai" id="thaicard" hidden>'+THAI.replace(/\n/g,'<br>')+'<small>Grande Centre Point Sukhumvit 55 · 방 번호 없음</small></div>'+
+    '<div class="thai" id="thaicard" hidden>'+THAI.replace(/\n/g,'<br>')+'<small>Grande Centre Point Sukhumvit 55</small></div>'+
     '<button class="wide copy" type="button" id="backlist" style="width:100%;margin-top:.5rem">목록으로</button>';
   setSnap('half');
 }
