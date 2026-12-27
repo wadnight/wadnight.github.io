@@ -15,7 +15,7 @@
 @font-face{font-family:'ArchivoJ';src:url(/008/a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
   --bg:#060505;--fg:#F3EFE7;--mute:#9C958B;--rule:rgba(243,239,231,.16);--raise:#121010;
-  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--geumbi:#FF4FA3;--jieun:#4DB7FF;--me:#2F80FF;
+  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--geumbi:#FF4FA3;--jieun:#4DB7FF;--sight:#E5A93C;--lounge:#FF3366;--me:#2F80FF;
   --f:'ArchivoJ','Helvetica Neue',Arial,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
   color-scheme:dark;
@@ -55,6 +55,8 @@ button,a{font:inherit;color:inherit}
 .chip[data-cat=memory] .sw{background:var(--mem)}
 .chip[data-cat=geumbi] .sw{background:var(--geumbi)}
 .chip[data-cat=jieun] .sw{background:var(--jieun)}
+.chip[data-cat=sight] .sw{background:var(--sight)}
+.chip[data-cat=lounge] .sw{background:var(--lounge)}
 .chip[data-cat=all][aria-pressed=true]{background:var(--signal);color:#120703}
 
 .fabs{position:absolute;z-index:500;right:12px;bottom:calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:8px}
@@ -85,6 +87,8 @@ button,a{font:inherit;color:inherit}
 .pin.memory i{background:var(--mem)}
 .pin.geumbi i{background:var(--geumbi)}
 .pin.jieun i{background:var(--jieun)}
+.pin.sight i{background:var(--sight)}
+.pin.lounge i{background:var(--lounge)}
 .me-dot{width:16px;height:16px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,128,255,.25)}
 
 .sheet,.list{
@@ -133,6 +137,8 @@ button,a{font:inherit;color:inherit}
 .row.memory .emo{background:var(--mem)}
 .row.geumbi .emo{background:var(--geumbi)}
 .row.jieun .emo{background:var(--jieun)}
+.row.sight .emo{background:var(--sight)}
+.row.lounge .emo{background:var(--lounge)}
 .row strong{display:block;font-size:.88rem;font-weight:700;line-height:1.3}
 .row small{display:block;color:var(--mute);font-size:.72rem;margin-top:.12rem}
 .row .m{font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -163,6 +169,8 @@ button,a{font:inherit;color:inherit}
     <button class="chip" type="button" data-cat="memory" aria-pressed="false"><i class="sw"></i>교운 추천</button>
     <button class="chip" type="button" data-cat="geumbi" aria-pressed="false"><i class="sw"></i>금비 추천</button>
     <button class="chip" type="button" data-cat="jieun" aria-pressed="false"><i class="sw"></i>지은 추천</button>
+    <button class="chip" type="button" data-cat="sight" aria-pressed="false"><i class="sw"></i>둘러볼 곳</button>
+    <button class="chip" type="button" data-cat="lounge" aria-pressed="false"><i class="sw"></i>핫 라운지</button>
   </div>
 </header>
 
@@ -205,7 +213,7 @@ button,a{font:inherit;color:inherit}
 (function(){
 /*
   나중에 고치기 쉽게 이 배열만 수정하면 됩니다.
-  cat: hotel | food | club | memory | geumbi | jieun
+  cat: hotel | food | club | memory | geumbi | jieun | sight | lounge
   호텔·맛집·클럽 좌표는 첨부 CSV 그대로.
   교운 추천 좌표는 Nominatim/OSM으로 지오코딩. approx:true 는 번지까지 못 찾은 대략 위치.
 */
@@ -258,7 +266,36 @@ var PLACES = [
   /* Patom Organic Living — OSM node 4805664926, 9/2 Soi Phrom Phak: 13.7386091,100.5790324 */
   {cat:'jieun', name:'빠톰 오가닉 리빙 (Pathom Organic Living)', lat:13.7386091, lng:100.5790324, note:'정원 카페, 커피 마시러 가볼 만한 곳'},
   /* Prime Burger Thong Lo — 411/1 Thong Lo. No OSM POI; venue listing 13.737454,100.583679. Reverse Nominatim: Sukhumvit 55 next to Eco Ring, beside Tiny Cup. */
-  {cat:'jieun', name:'Prime Burger Thong Lo', lat:13.737454, lng:100.583679, note:'버거'}
+  {cat:'jieun', name:'Prime Burger Thong Lo', lat:13.737454, lng:100.583679, note:'버거'},
+
+  /* 둘러볼 곳 — OSM Nominatim. 영업·요금은 공식/관광청 페이지 기준 (2026-12 확인). */
+  {cat:'sight', name:'벤자시리 공원 (Benjasiri Park)', lat:13.7307028, lng:100.5675148, note:'프롬퐁 앞 조각 공원, 매일 04:30~22:00, 무료. 해 질 녘 산책'},
+  {cat:'sight', name:'엠스피어 (EMSPHERE)', lat:13.7325129, lng:100.5660757, note:'푸드홀·이케아 쇼핑몰. 공식 FAQ 일~목 10:00~22:00, 금·토 10:00~24:00. 5층 EM WONDER는 매일 11:00~02:00'},
+  {cat:'sight', name:'터미널 21 아속 (Terminal 21 Asok)', lat:13.7378687, lng:100.5604106, note:'층마다 다른 도시 콘셉트 쇼핑몰, 매일 10:00~22:00. 피어 21 푸드코트'},
+  {cat:'sight', name:'벤자키티 포레스트 파크 (Benjakitti Forest Park)', lat:13.7290819, lng:100.5547642, note:'호수와 스카이워크가 있는 도심 숲 공원, 매일 04:30~22:00. 해 질 무렵 추천'},
+  {cat:'sight', name:'쩟페어 라차다 (Jodd Fairs Ratchada)', lat:13.7681679, lng:100.5709179, note:'야시장, 매일 17:00~01:00. 라마9 옛 자리는 문을 닫았고 지금은 라차다피섹 129, MRT 태국문화센터 근처'},
+  {cat:'sight', name:'룸피니 공원 (Lumphini Park)', lat:13.7306004, lng:100.5415377, note:'도심 호수 공원, 매일 04:30~22:00, 무료. 아침이나 늦은 오후'},
+  {cat:'sight', name:'마하나콘 스카이워크 (King Power Mahanakhon SkyWalk)', lat:13.7231503, lng:100.5280809, note:'78층 유리바닥 전망대, 매일 10:00~24:00(입장 마감 23:00). 성인 1,000밧(10:00~15:30), 1,200밧(15:30~19:00). 일몰 추천'},
+  {cat:'sight', name:'짐 톰슨 하우스 (Jim Thompson House)', lat:13.7492268, lng:100.5282811, note:'티크 가옥 박물관, 매일 10:00~17:00, 성인 250밧. 본관은 가이드 투어'},
+  {cat:'sight', name:'차이나타운 야오와랏 (Yaowarat)', lat:13.7371805, lng:100.5130929, note:'오데온 원 쪽 야시장 거리. 노점은 대략 17:00부터, 월요일은 쉬는 가게가 많음. 화~일 저녁 추천'},
+  {cat:'sight', name:'아이콘시암 (ICONSIAM)', lat:13.7268227, lng:100.5102940, note:'차오프라야 강변 쇼핑몰, 매일 10:00~22:00. 실내 수상시장 쑥시암'},
+  {cat:'sight', name:'짜뚜짝 주말시장 (Chatuchak Weekend Market)', lat:13.8002651, lng:100.5511228, note:'주말 시장, 토·일 09:00~18:00. 평일 전체 시장은 열리지 않음'},
+  {cat:'sight', name:'왓 포 (Wat Pho)', lat:13.7463456, lng:100.4927381, note:'와불상 사원, 매일 08:00~19:30, 300밧. 반바지 불가'},
+  {cat:'sight', name:'방콕 왕궁 (Grand Palace)', lat:13.7493514, lng:100.4918643, note:'왕궁·왓 프라깨우, 매일 08:30~15:30, 외국인 500밧. 민소매·반바지 불가'},
+  {cat:'sight', name:'왓 아룬 (Wat Arun)', lat:13.7438976, lng:100.4885137, note:'새벽의 사원, 매일 08:00~18:00, 외국인 200밧. 왓 포에서 배로 건너기'},
+
+  /* 핫 라운지 — 호텔(13.732014,100.582469)에서 가까운 순. 거리 km는 직선거리.
+     Sanctuary: OSM에 InterContinental Sukhumvit 건물이 없어 숙소 리스팅 좌표 13.72282,100.58155 사용.
+     역지오코딩은 클롱탄느아, 수쿰윗 소이 59 구간(13.72238~13.72719) 안. */
+  {cat:'lounge', name:'컬 드 삭 (Cul de Sac)', lat:13.7370049, lng:100.5758336, note:'0.9km · 수쿰윗 49/11 10층, 80년대 뒷마당 무드 루프탑. 일~목 17:00~24:00, 금·토 17:00~02:00', links:[{label:'웹사이트', href:'https://montraj.com/quartier-hotel/cul-de-sac-rooftop-thonglor/'}]},
+  {cat:'lounge', name:'옥타브 (Octave Rooftop Lounge & Bar)', lat:13.7233708, lng:100.5805155, note:'1.0km · 통로 매리어트 45~49층 360도 루프탑. 매일 17:00~02:00, 스마트 캐주얼', links:[{label:'웹사이트', href:'https://www.marriott.com/en-us/hotels/bkkms-bangkok-marriott-hotel-sukhumvit/dining/'}]},
+  {cat:'lounge', name:'생츄어리 (Sanctuary Bangkok)', lat:13.72282, lng:100.58155, note:'1.0km · 통로 인터컨티넨탈 34층, 식물 캐노피 칵테일 라운지. 매일 17:00부터, 입장 무료', links:[{label:'웹사이트', href:'https://www.sanctuarybangkok.com/'}]},
+  {cat:'lounge', name:'툴룸 스카이바 (Tulum Sky Bar)', lat:13.7392742, lng:100.5888095, note:'1.1km · 에카마이 뫼벤픽(구 에스텔라) 29층, 멕시칸 무드와 DJ. 매일 17:00부터 늦게까지, 스마트 캐주얼', links:[{label:'웹사이트', href:'https://tulum.asia/'}]},
+  {cat:'lounge', name:'티추카 (Tichuca)', lat:13.7222296, lng:100.5805321, note:'1.1km · T-One 46층 정글 루프탑, 젊은 파티 분위기. 매일 17:00부터, 20세 이상, 외국인은 여권 원본, 워크인만', links:[{label:'웹사이트', href:'https://www.tichuca.co/'}]},
+  {cat:'lounge', name:'에이바 루프탑 (ABar Rooftop)', lat:13.7302641, lng:100.5657084, note:'1.8km · 프롬퐁 매리어트 마퀴스 38층. 매일 17:00~01:00, 17:30 이후 스마트 캐주얼', links:[{label:'웹사이트', href:'https://www.abarrooftopbangkok.com/'}]},
+  {cat:'lounge', name:'스펙트럼 (Spectrum Lounge & Bar)', lat:13.7399072, lng:100.5571624, note:'2.9km · 아속 하얏트 29~30층, 라이브와 DJ. 매일 17:30~01:00, 스마트 캐주얼', links:[{label:'웹사이트', href:'https://www.hyatt.com/hyatt-regency/en-US/bkkhr-hyatt-regency-bangkok-sukhumvit/dining/spectrum-lounge-and-bar'}]},
+  {cat:'lounge', name:'어보브 일레븐 (Above Eleven)', lat:13.7456248, lng:100.5565953, note:'3.2km · 수쿰윗 11, 33층 페루 루프탑과 DJ. 매일 17:00~02:00, 샌들·남성 민소매·백팩 불가', links:[{label:'웹사이트', href:'https://aboveeleven.com/bangkok/'}]},
+  {cat:'lounge', name:'문 바 (Moon Bar)', lat:13.7235907, lng:100.5397921, note:'4.7km · 사톤 반얀트리 61층 야외 루프탑. 매일 17:00~01:00, 스마트 캐주얼, 입장 800밧은 음료로 사용, 워크인', links:[{label:'웹사이트', href:'https://www.banyantree.com/thailand/bangkok/dining/moon-bar'}]}
 ];
 
 var CAT = {
@@ -267,7 +304,9 @@ var CAT = {
   club:{label:'클럽', emoji:'🎧'},
   memory:{label:'교운 추천', emoji:'👍'},
   geumbi:{label:'금비 추천', emoji:'🐝'},
-  jieun:{label:'지은 추천', emoji:'☕'}
+  jieun:{label:'지은 추천', emoji:'☕'},
+  sight:{label:'둘러볼 곳', emoji:'🏛️'},
+  lounge:{label:'핫 라운지', emoji:'🍸'}
 };
 
 var map = L.map('map', {zoomControl:false, attributionControl:true, tap:true});
@@ -390,6 +429,11 @@ function renderList(){
       return hav(user.lat,user.lng,a.p.lat,a.p.lng) - hav(user.lat,user.lng,b.p.lat,b.p.lng);
     });
     document.getElementById('listtitle').textContent = '가까운 순';
+  } else if(filter==='lounge'){
+    items.sort(function(a,b){
+      return hav(13.732014,100.582469,a.p.lat,a.p.lng) - hav(13.732014,100.582469,b.p.lat,b.p.lng);
+    });
+    document.getElementById('listtitle').textContent = '호텔에서 가까운 순';
   } else {
     document.getElementById('listtitle').textContent = '목록';
   }
