@@ -147,7 +147,7 @@ button,a{font:inherit;color:inherit}
     <button class="chip" type="button" data-cat="hotel" aria-pressed="false"><i class="sw"></i>호텔</button>
     <button class="chip" type="button" data-cat="food" aria-pressed="false"><i class="sw"></i>맛집</button>
     <button class="chip" type="button" data-cat="club" aria-pressed="false"><i class="sw"></i>클럽</button>
-    <button class="chip" type="button" data-cat="memory" aria-pressed="false"><i class="sw"></i>2019 추억</button>
+    <button class="chip" type="button" data-cat="memory" aria-pressed="false"><i class="sw"></i>교운 추천</button>
   </div>
 </header>
 
@@ -191,7 +191,7 @@ button,a{font:inherit;color:inherit}
   나중에 고치기 쉽게 이 배열만 수정하면 됩니다.
   cat: hotel | food | club | memory
   호텔·맛집·클럽 좌표는 첨부 CSV 그대로.
-  2019 추억은 Nominatim/OSM으로 지오코딩. approx:true 는 번지까지 못 찾은 대략 위치.
+  교운 추천 좌표는 Nominatim/OSM으로 지오코딩. approx:true 는 번지까지 못 찾은 대략 위치.
 */
 var PLACES = [
   {cat:'hotel', name:'Grande Centre Point Sukhumvit 55 (호텔)', lat:13.732014, lng:100.582469, note:'지금 묵는 호텔'},
@@ -217,23 +217,23 @@ var PLACES = [
   {cat:'club', name:'Route 66', lat:13.7513697, lng:100.5753876, note:'RCA, 21:00~04:00'},
   {cat:'club', name:'Mustache Bangkok', lat:13.7272395, lng:100.5250334, note:'하우스·테크노, 금·토만 영업'},
 
-  /* 2019 길거리 음식 (12/13) — 338 Thanon Ekkamai = OSM วัฒนาพานิช 13.7341744,100.5877215 */
-  {cat:'memory', name:'2019 길거리 음식 (12/13)', lat:13.7341744, lng:100.5877215, note:'338 Thanon Ekkamai · 왓타나 파닛 자리'},
+  /* 교운 추천 · 에카마이 길거리 음식 — 338 Thanon Ekkamai = OSM วัฒนาพานิช 13.7341744,100.5877215 */
+  {cat:'memory', name:'교운 추천 · 에카마이 길거리 음식', lat:13.7341744, lng:100.5877215, note:'338 Thanon Ekkamai · 왓타나 파닛 자리'},
   /* APPROX: 7/2 Soi Ekkamai 8 — Nominatim이 골목 중심만 반환 (번지 없음) */
-  {cat:'memory', name:'2019 파란 조명 바', lat:13.7274232, lng:100.5862550, note:'7/2 Soi Ekkamai 8 · 위치 대략', approx:true},
+  {cat:'memory', name:'교운 추천 · 파란 조명 바 (에카마이 8)', lat:13.7274232, lng:100.5862550, note:'7/2 Soi Ekkamai 8 · 위치 대략', approx:true},
   /* APPROX: 8/13 Ekkamai 10 Alley, Lane 2 — Nominatim이 เอกมัย ๑๐ แยก 2 골목 중심만 반환 */
-  {cat:'memory', name:'2019 숙소', lat:13.7284842, lng:100.5880275, note:'Ekkamai 10 골목 2 · 위치 대략', approx:true},
+  {cat:'memory', name:'교운 추천 · 에카마이 10 숙소', lat:13.7284842, lng:100.5880275, note:'Ekkamai 10 골목 2 · 위치 대략', approx:true},
   /* 215 Sukhumvit Rd, Khlong Tan Nuea — OSM 이란 대사관(공식 주소 215 Sukhumvit / Soi 49/11) */
-  {cat:'memory', name:'2019 조명 가든', lat:13.7374232, lng:100.5764066, note:'215 Sukhumvit Rd · 클롱탄느아'},
+  {cat:'memory', name:'교운 추천 · 조명 가든 (수쿠빗 215)', lat:13.7374232, lng:100.5764066, note:'215 Sukhumvit Rd · 클롱탄느아'},
   /* APPROX: 8-10 Sukhumvit Rd near Soi 10 — 번지 OSM 없음. 수쿰윗 소이 10이 수쿰윗 로드와 만나는 남쪽 끝 */
-  {cat:'memory', name:'2019 클럽 조명', lat:13.7340033, lng:100.5571277, note:'Sukhumvit Soi 10 입구 · 위치 대략', approx:true}
+  {cat:'memory', name:'교운 추천 · 클럽 (수쿠빗 8-10)', lat:13.7340033, lng:100.5571277, note:'Sukhumvit Soi 10 입구 · 위치 대략', approx:true}
 ];
 
 var CAT = {
   hotel:{label:'호텔', emoji:'★'},
   food:{label:'맛집', emoji:'🍜'},
   club:{label:'클럽', emoji:'🎧'},
-  memory:{label:'2019 추억', emoji:'📷'}
+  memory:{label:'교운 추천', emoji:'👍'}
 };
 
 var map = L.map('map', {zoomControl:false, attributionControl:true, tap:true});
