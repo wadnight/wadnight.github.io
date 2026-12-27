@@ -1,5 +1,5 @@
 /* App shell only. Map tiles stay on the network so street names stay current. */
-var CACHE = 'bkk-shell-v2';
+var CACHE = 'bkk-shell-v3';
 var SHELL = [
   '/bkk/',
   '/bkk/index.html',
@@ -7,7 +7,7 @@ var SHELL = [
   '/bkk/apple-touch-icon.png',
   '/bkk/icon-192.png',
   '/bkk/icon-512.png',
-  '/008/a/lock.svg',
+  '/008/a/lock-ink.svg',
   '/008/a/archivo.woff2',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',

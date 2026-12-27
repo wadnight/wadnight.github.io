@@ -6,8 +6,8 @@
   "scope": "/bkk/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#060505",
-  "theme_color": "#060505",
+  "background_color": "#F7F4EE",
+  "theme_color": "#F7F4EE",
   "lang": "ko",
   "icons": [
     {"src": "/bkk/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
