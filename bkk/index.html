@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>방콕 지도 · J INDUSTRY</title>
+<meta name="description" content="지우의 방콕 개인 지도">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060505">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/008/a/icon.png">
+<link rel="apple-touch-icon" href="/008/a/icon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+@font-face{font-family:'ArchivoJ';src:url(/008/a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --bg:#060505;--fg:#F3EFE7;--mute:#9C958B;--rule:rgba(243,239,231,.16);--raise:#121010;
+  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--me:#2F80FF;
+  --f:'ArchivoJ','Helvetica Neue',Arial,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,a{font:inherit;color:inherit}
+#map{position:absolute;inset:0;background:#1a1814}
+.leaflet-container{background:#1a1814;font-family:var(--f)}
+.leaflet-control-attribution{background:rgba(6,5,5,.72)!important;color:#c8c2b8!important;font-size:10px!important;max-width:70vw}
+.leaflet-control-attribution a{color:#F3EFE7!important}
+.leaflet-control-zoom{display:none}
+
+.top{
+  position:absolute;z-index:500;left:0;right:0;top:0;
+  padding:calc(8px + var(--safe-t)) 10px 8px;
+  background:linear-gradient(to bottom,rgba(6,5,5,.92),rgba(6,5,5,.72) 70%,rgba(6,5,5,0));
+  pointer-events:none;
+}
+.brand{display:flex;align-items:center;gap:.55rem;pointer-events:auto;margin:0 2px 8px}
+.brand img{height:11px;width:auto;opacity:.92}
+.brand h1{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.brand span{margin-left:auto;font-size:.68rem;color:var(--mute);font-weight:600}
+.chips{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:0 2px 2px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;display:inline-flex;align-items:center;gap:.28rem;min-height:2.5rem;
+  padding:0 .78rem;border:1px solid var(--rule);border-radius:999px;
+  background:rgba(18,16,16,.88);color:var(--mute);font-size:.78rem;font-weight:700;cursor:pointer;
+}
+.chip[aria-pressed=true]{border-color:transparent;background:var(--fg);color:#120703}
+.chip .sw{width:.55rem;height:.55rem;border-radius:50%}
+.chip[data-cat=hotel] .sw{background:var(--hotel)}
+.chip[data-cat=food] .sw{background:var(--food)}
+.chip[data-cat=club] .sw{background:var(--club)}
+.chip[data-cat=memory] .sw{background:var(--mem)}
+.chip[data-cat=all][aria-pressed=true]{background:var(--signal);color:#120703}
+
+.fabs{position:absolute;z-index:500;right:12px;bottom:calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:8px}
+.fab{
+  width:3.15rem;height:3.15rem;border:0;border-radius:50%;
+  background:rgba(18,16,16,.92);color:var(--fg);box-shadow:0 6px 18px rgba(0,0,0,.35);
+  display:grid;place-items:center;cursor:pointer;
+}
+.fab[aria-pressed=true]{background:var(--me);color:#fff}
+.fab svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.listbtn{
+  position:absolute;z-index:500;left:12px;bottom:calc(18px + var(--safe-b));
+  min-height:3.15rem;padding:0 1rem;border:0;border-radius:999px;
+  background:rgba(18,16,16,.92);color:var(--fg);font-size:.82rem;font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;
+}
+
+.pin{background:none;border:0}
+.pin i{
+  display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 4px;
+  transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.4);
+  font-style:normal;font-size:15px;line-height:1;
+}
+.pin i b{transform:rotate(45deg);font-weight:700}
+.pin.hotel i{background:var(--hotel)}
+.pin.food i{background:var(--food)}
+.pin.club i{background:var(--club)}
+.pin.memory i{background:var(--mem)}
+.me-dot{width:16px;height:16px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,128,255,.25)}
+
+.sheet,.list{
+  position:absolute;z-index:600;left:0;right:0;bottom:0;
+  background:var(--raise);border-top:1px solid var(--rule);
+  border-radius:18px 18px 0 0;padding:10px 16px calc(16px + var(--safe-b));
+  transform:translateY(110%);transition:transform .22s ease;
+  box-shadow:0 -12px 40px rgba(0,0,0,.4);
+}
+.sheet.open,.list.open{transform:translateY(0)}
+.handle{width:42px;height:4px;border-radius:99px;background:rgba(243,239,231,.28);margin:2px auto 12px}
+.kicker{margin:0;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.sheet h2,.list h2{margin:.2rem 0 0;font-size:1.15rem;line-height:1.3;font-weight:800}
+.note{margin:.45rem 0 0;color:var(--mute);font-size:.9rem;line-height:1.45}
+.dist{margin:.35rem 0 0;font-size:.78rem;color:var(--signal);font-weight:700}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:14px}
+.actions a{
+  display:flex;align-items:center;justify-content:center;min-height:3.15rem;
+  border-radius:12px;text-decoration:none;font-weight:800;font-size:.92rem;
+}
+.actions .gmaps{background:var(--signal);color:#120703}
+.actions .grab{background:#00B14F;color:#04140a}
+.close{
+  position:absolute;top:10px;right:10px;width:2.5rem;height:2.5rem;border:0;border-radius:50%;
+  background:transparent;color:var(--mute);font-size:1.3rem;cursor:pointer;
+}
+
+.list{max-height:min(72dvh,34rem);display:flex;flex-direction:column;padding-bottom:calc(10px + var(--safe-b))}
+.list .body{overflow:auto;-webkit-overflow-scrolling:touch;margin:8px -6px 0;padding:0 6px}
+.row{
+  display:grid;grid-template-columns:2.1rem 1fr auto;gap:.55rem;align-items:center;
+  width:100%;padding:.7rem .2rem;border:0;border-bottom:1px solid var(--rule);
+  background:none;text-align:left;cursor:pointer;
+}
+.row .emo{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font-size:.95rem}
+.row.hotel .emo{background:var(--hotel)}
+.row.food .emo{background:var(--food)}
+.row.club .emo{background:var(--club)}
+.row.memory .emo{background:var(--mem)}
+.row strong{display:block;font-size:.88rem;font-weight:700;line-height:1.3}
+.row small{display:block;color:var(--mute);font-size:.72rem;margin-top:.12rem}
+.row .m{font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.toast{
+  position:absolute;z-index:700;left:50%;bottom:calc(86px + var(--safe-b));
+  transform:translateX(-50%);background:rgba(18,16,16,.94);color:var(--fg);
+  padding:.55rem .85rem;border-radius:999px;font-size:.78rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.sheet,.list,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="방콕 지도"></div>
+
+<header class="top">
+  <div class="brand">
+    <img src="/008/a/lock.svg" alt="J INDUSTRY" width="120" height="11">
+    <h1>방콕</h1>
+    <span id="count"></span>
+  </div>
+  <div class="chips" role="toolbar" aria-label="분류">
+    <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-cat="hotel" aria-pressed="false"><i class="sw"></i>호텔</button>
+    <button class="chip" type="button" data-cat="food" aria-pressed="false"><i class="sw"></i>맛집</button>
+    <button class="chip" type="button" data-cat="club" aria-pressed="false"><i class="sw"></i>클럽</button>
+    <button class="chip" type="button" data-cat="memory" aria-pressed="false"><i class="sw"></i>2019 추억</button>
+  </div>
+</header>
+
+<button class="listbtn" id="listbtn" type="button">목록</button>
+<div class="fabs">
+  <button class="fab" id="fitbtn" type="button" aria-label="전체 핀 보기" title="전체 핀 보기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <button class="fab" id="locbtn" type="button" aria-label="내 위치" title="내 위치" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21"/><circle cx="12" cy="12" r="7.2"/></svg>
+  </button>
+</div>
+
+<section class="sheet" id="sheet" hidden>
+  <button class="close" id="sheetclose" type="button" aria-label="닫기">×</button>
+  <div class="handle" aria-hidden="true"></div>
+  <p class="kicker" id="sheetcat"></p>
+  <h2 id="sheetname"></h2>
+  <p class="note" id="sheetnote"></p>
+  <p class="dist" id="sheetdist" hidden></p>
+  <div class="actions">
+    <a class="gmaps" id="gmaps" href="#" target="_blank" rel="noopener">Google 지도로 길찾기</a>
+    <a class="grab" id="grab" href="#" target="_blank" rel="noopener">Grab</a>
+  </div>
+</section>
+
+<section class="list" id="list" hidden>
+  <button class="close" id="listclose" type="button" aria-label="닫기">×</button>
+  <div class="handle" aria-hidden="true"></div>
+  <p class="kicker">장소</p>
+  <h2 id="listtitle">목록</h2>
+  <div class="body" id="listbody"></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+/*
+  나중에 고치기 쉽게 이 배열만 수정하면 됩니다.
+  cat: hotel | food | club | memory
+  호텔·맛집·클럽 좌표는 첨부 CSV 그대로.
+  2019 추억은 Nominatim/OSM으로 지오코딩. approx:true 는 번지까지 못 찾은 대략 위치.
+*/
+var PLACES = [
+  {cat:'hotel', name:'Grande Centre Point Sukhumvit 55 (호텔)', lat:13.732014, lng:100.582469, note:'지금 묵는 호텔'},
+
+  {cat:'food', name:'Gokfayuen', lat:13.7313614, lng:100.5813482, note:'완탕면'},
+  {cat:'food', name:'NEO Shakariki432 Thonglor', lat:13.730736, lng:100.5813421, note:'일본식 이자카야, 11:00~다음날 08:00'},
+  {cat:'food', name:'Supanniga Eating Room', lat:13.7304519, lng:100.5814961, note:'태국 가정식, 10:00~22:00'},
+  {cat:'food', name:'A RAMEN (Marche Thonglor)', lat:13.7285154, lng:100.5810084, note:'라멘, 24시간'},
+  {cat:'food', name:'Ekkaluck Bangkok', lat:13.7261774, lng:100.5779254, note:'06:00~22:30'},
+  {cat:'food', name:'Wattana Panich', lat:13.7341744, lng:100.5877215, note:'소고기 국수'},
+  {cat:'food', name:'Rung Rueang Pork Noodles', lat:13.7283099, lng:100.5704644, note:'돼지고기 국수'},
+  {cat:'food', name:'Khao', lat:13.729152, lng:100.5878608, note:'태국 요리'},
+  {cat:'food', name:'Little Diner', lat:13.730745, lng:100.5813491, note:''},
+  {cat:'food', name:'Tasty Congee & Noodle Wantun Shop', lat:13.736622, lng:100.5832843, note:'죽·완탕'},
+
+  {cat:'club', name:'MUIN (Donki Mall Thonglor 5F)', lat:13.730814, lng:100.5856249, note:'EDM·힙합·하우스 3개 룸, 오늘 밤 영업'},
+  {cat:'club', name:'Mil Social Club', lat:13.7345535, lng:100.5821444, note:'힙합·R&B, 목~일 21:00'},
+  {cat:'club', name:'Sing Sing Theater', lat:13.7281338, lng:100.5735064, note:'하우스, 화~토 21:00 · 일·월 휴무'},
+  {cat:'club', name:'APT 101', lat:13.7385325, lng:100.5590861, note:'숨은 엘리베이터 클럽, 화~일 20:00'},
+  {cat:'club', name:'Levels Club', lat:13.7443925, lng:100.5559609, note:'매일 22:00, 테라스 하우스·테크노'},
+  {cat:'club', name:'Sugar Club', lat:13.7430362, lng:100.5564339, note:'힙합, 매일 22:00'},
+  {cat:'club', name:'VOID Club', lat:13.7534903, lng:100.5736059, note:'DJ Mag 2026 67위 EDM, 오늘 밤 영업, 300~500밧'},
+  {cat:'club', name:'Route 66', lat:13.7513697, lng:100.5753876, note:'RCA, 21:00~04:00'},
+  {cat:'club', name:'Mustache Bangkok', lat:13.7272395, lng:100.5250334, note:'하우스·테크노, 금·토만 영업'},
+
+  /* 2019 길거리 음식 (12/13) — 338 Thanon Ekkamai = OSM วัฒนาพานิช 13.7341744,100.5877215 */
+  {cat:'memory', name:'2019 길거리 음식 (12/13)', lat:13.7341744, lng:100.5877215, note:'338 Thanon Ekkamai · 왓타나 파닛 자리'},
+  /* APPROX: 7/2 Soi Ekkamai 8 — Nominatim이 골목 중심만 반환 (번지 없음) */
+  {cat:'memory', name:'2019 파란 조명 바', lat:13.7274232, lng:100.5862550, note:'7/2 Soi Ekkamai 8 · 위치 대략', approx:true},
+  /* APPROX: 8/13 Ekkamai 10 Alley, Lane 2 — Nominatim이 เอกมัย ๑๐ แยก 2 골목 중심만 반환 */
+  {cat:'memory', name:'2019 숙소', lat:13.7284842, lng:100.5880275, note:'Ekkamai 10 골목 2 · 위치 대략', approx:true},
+  /* 215 Sukhumvit Rd, Khlong Tan Nuea — OSM 이란 대사관(공식 주소 215 Sukhumvit / Soi 49/11) */
+  {cat:'memory', name:'2019 조명 가든', lat:13.7374232, lng:100.5764066, note:'215 Sukhumvit Rd · 클롱탄느아'},
+  /* APPROX: 8-10 Sukhumvit Rd near Soi 10 — 번지 OSM 없음. 수쿰윗 소이 10이 수쿰윗 로드와 만나는 남쪽 끝 */
+  {cat:'memory', name:'2019 클럽 조명', lat:13.7340033, lng:100.5571277, note:'Sukhumvit Soi 10 입구 · 위치 대략', approx:true}
+];
+
+var CAT = {
+  hotel:{label:'호텔', emoji:'★'},
+  food:{label:'맛집', emoji:'🍜'},
+  club:{label:'클럽', emoji:'🎧'},
+  memory:{label:'2019 추억', emoji:'📷'}
+};
+
+var map = L.map('map', {zoomControl:false, attributionControl:true, tap:true});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+
+var markers = [];
+var filter = 'all';
+var user = null;
+var follow = false;
+var watchId = null;
+var meMarker = null;
+var meCircle = null;
+var selected = null;
+
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(function(){ el.classList.remove('show'); }, 2400);
+}
+
+function hav(a,b,c,d){
+  var R=6371000, toR=Math.PI/180;
+  var dLat=(c-a)*toR, dLng=(d-b)*toR;
+  var s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*toR)*Math.cos(c*toR)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return 2*R*Math.asin(Math.min(1,Math.sqrt(s)));
+}
+function fmtDist(m){
+  if(m<1000) return Math.round(m)+'m';
+  return (m/1000).toFixed(m<10000?1:0)+'km';
+}
+
+function iconFor(cat){
+  var e = CAT[cat].emoji;
+  return L.divIcon({
+    className: 'pin '+cat,
+    html: '<i><b>'+e+'</b></i>',
+    iconSize: [34,34],
+    iconAnchor: [17,32]
+  });
+}
+
+function visible(p){ return filter==='all' || p.cat===filter; }
+
+function fitVisible(){
+  var pts = [];
+  PLACES.forEach(function(p){ if(visible(p)) pts.push([p.lat,p.lng]); });
+  if(!pts.length) return;
+  map.fitBounds(pts, {paddingTopLeft:[24,118], paddingBottomRight:[24,88], maxZoom:16, animate:true});
+}
+
+function renderMarkers(){
+  markers.forEach(function(m){ map.removeLayer(m); });
+  markers = [];
+  var n = 0;
+  PLACES.forEach(function(p, i){
+    if(!visible(p)) return;
+    n++;
+    var mk = L.marker([p.lat,p.lng], {icon:iconFor(p.cat), title:p.name, keyboard:true, riseOnHover:true});
+    mk.on('click', function(){ openSheet(i); });
+    mk.addTo(map);
+    markers.push(mk);
+  });
+  document.getElementById('count').textContent = n+'곳';
+}
+
+function grabUrl(p){
+  var inner = 'grab://open?screenType=BOOKING&dropOffLatitude='+p.lat+'&dropOffLongitude='+p.lng+'&dropOffAddress='+encodeURIComponent(p.name);
+  return 'https://grab.onelink.me/2695613898?af_dp='+encodeURIComponent(inner);
+}
+
+function openSheet(i){
+  selected = i;
+  var p = PLACES[i];
+  var sheet = document.getElementById('sheet');
+  document.getElementById('list').classList.remove('open');
+  document.getElementById('list').hidden = true;
+  document.getElementById('sheetcat').textContent = CAT[p.cat].emoji+' '+CAT[p.cat].label;
+  document.getElementById('sheetname').textContent = p.name;
+  document.getElementById('sheetnote').textContent = p.note || '메모 없음';
+  var distEl = document.getElementById('sheetdist');
+  if(user){
+    distEl.hidden = false;
+    distEl.textContent = '여기서 '+fmtDist(hav(user.lat,user.lng,p.lat,p.lng));
+  } else {
+    distEl.hidden = true;
+  }
+  document.getElementById('gmaps').href = 'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng;
+  document.getElementById('grab').href = grabUrl(p);
+  sheet.hidden = false;
+  requestAnimationFrame(function(){ sheet.classList.add('open'); });
+  map.panTo([p.lat,p.lng], {animate:true});
+}
+
+function closeSheet(){
+  var sheet = document.getElementById('sheet');
+  sheet.classList.remove('open');
+  setTimeout(function(){ if(!sheet.classList.contains('open')) sheet.hidden = true; }, 220);
+}
+
+function renderList(){
+  var items = PLACES.map(function(p,i){ return {p:p,i:i}; }).filter(function(x){ return visible(x.p); });
+  if(user){
+    items.sort(function(a,b){
+      return hav(user.lat,user.lng,a.p.lat,a.p.lng) - hav(user.lat,user.lng,b.p.lat,b.p.lng);
+    });
+    document.getElementById('listtitle').textContent = '가까운 순';
+  } else {
+    document.getElementById('listtitle').textContent = '목록';
+  }
+  var html = items.map(function(x){
+    var p = x.p;
+    var d = user ? fmtDist(hav(user.lat,user.lng,p.lat,p.lng)) : '';
+    return '<button class="row '+p.cat+'" type="button" data-i="'+x.i+'"><span class="emo">'+CAT[p.cat].emoji+'</span><span><strong>'+escapeHtml(p.name)+'</strong><small>'+escapeHtml(p.note||CAT[p.cat].label)+'</small></span><span class="m">'+d+'</span></button>';
+  }).join('');
+  document.getElementById('listbody').innerHTML = html || '<p class="note">표시할 장소가 없습니다.</p>';
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);
+  });
+}
+
+function openList(){
+  closeSheet();
+  renderList();
+  var list = document.getElementById('list');
+  list.hidden = false;
+  requestAnimationFrame(function(){ list.classList.add('open'); });
+}
+function closeList(){
+  var list = document.getElementById('list');
+  list.classList.remove('open');
+  setTimeout(function(){ if(!list.classList.contains('open')) list.hidden = true; }, 220);
+}
+
+function setUser(lat, lng, acc){
+  user = {lat:lat, lng:lng, acc:acc||0};
+  var ll = [lat,lng];
+  if(!meMarker){
+    meMarker = L.marker(ll, {icon:L.divIcon({className:'', html:'<div class="me-dot"></div>', iconSize:[16,16], iconAnchor:[8,8]}), zIndexOffset:800, interactive:false}).addTo(map);
+    meCircle = L.circle(ll, {radius:Math.max(acc||20, 12), color:'#2F80FF', weight:1, fillColor:'#2F80FF', fillOpacity:.12, interactive:false}).addTo(map);
+  } else {
+    meMarker.setLatLng(ll);
+    meCircle.setLatLng(ll);
+    meCircle.setRadius(Math.max(acc||20, 12));
+  }
+  if(follow) map.panTo(ll, {animate:true});
+  if(selected!=null && document.getElementById('sheet').classList.contains('open')) openSheet(selected);
+  if(document.getElementById('list').classList.contains('open')) renderList();
+}
+
+function startLocate(){
+  if(!navigator.geolocation){
+    toast('이 기기에서는 위치를 쓸 수 없습니다');
+    return;
+  }
+  follow = true;
+  document.getElementById('locbtn').setAttribute('aria-pressed','true');
+  toast('내 위치를 찾는 중');
+  if(watchId!=null) navigator.geolocation.clearWatch(watchId);
+  watchId = navigator.geolocation.watchPosition(function(pos){
+    setUser(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+    if(follow){
+      map.setView([pos.coords.latitude, pos.coords.longitude], Math.max(map.getZoom(), 16), {animate:true});
+      follow = true;
+    }
+  }, function(err){
+    follow = false;
+    document.getElementById('locbtn').setAttribute('aria-pressed','false');
+    toast(err.code===1 ? '위치 권한이 필요합니다' : '위치를 가져오지 못했습니다');
+  }, {enableHighAccuracy:true, maximumAge:4000, timeout:15000});
+}
+
+document.querySelectorAll('.chip').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    filter = btn.getAttribute('data-cat');
+    document.querySelectorAll('.chip').forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true':'false'); });
+    closeSheet();
+    renderMarkers();
+    fitVisible();
+    if(document.getElementById('list').classList.contains('open')) renderList();
+  });
+});
+
+document.getElementById('sheetclose').addEventListener('click', closeSheet);
+document.getElementById('listclose').addEventListener('click', closeList);
+document.getElementById('listbtn').addEventListener('click', function(){
+  var list = document.getElementById('list');
+  if(list.classList.contains('open')) closeList(); else openList();
+});
+document.getElementById('listbody').addEventListener('click', function(e){
+  var row = e.target.closest('.row');
+  if(!row) return;
+  closeList();
+  openSheet(+row.getAttribute('data-i'));
+});
+document.getElementById('fitbtn').addEventListener('click', function(){
+  follow = false;
+  document.getElementById('locbtn').setAttribute('aria-pressed','false');
+  fitVisible();
+});
+document.getElementById('locbtn').addEventListener('click', function(){
+  if(user && follow){
+    map.setView([user.lat,user.lng], Math.max(map.getZoom(), 16), {animate:true});
+    return;
+  }
+  if(user){
+    follow = true;
+    this.setAttribute('aria-pressed','true');
+    map.setView([user.lat,user.lng], Math.max(map.getZoom(), 16), {animate:true});
+    return;
+  }
+  startLocate();
+});
+
+map.on('dragstart', function(){
+  if(follow){
+    follow = false;
+    document.getElementById('locbtn').setAttribute('aria-pressed','false');
+  }
+});
+map.on('click', function(){ closeSheet(); });
+
+renderMarkers();
+fitVisible();
+})();
+</script>
+</body>
+</html>
