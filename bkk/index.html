@@ -15,7 +15,7 @@
 @font-face{font-family:'ArchivoJ';src:url(/008/a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
   --bg:#060505;--fg:#F3EFE7;--mute:#9C958B;--rule:rgba(243,239,231,.16);--raise:#121010;
-  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--geumbi:#FF4FA3;--me:#2F80FF;
+  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--geumbi:#FF4FA3;--jieun:#4DB7FF;--me:#2F80FF;
   --f:'ArchivoJ','Helvetica Neue',Arial,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
   color-scheme:dark;
@@ -54,6 +54,7 @@ button,a{font:inherit;color:inherit}
 .chip[data-cat=club] .sw{background:var(--club)}
 .chip[data-cat=memory] .sw{background:var(--mem)}
 .chip[data-cat=geumbi] .sw{background:var(--geumbi)}
+.chip[data-cat=jieun] .sw{background:var(--jieun)}
 .chip[data-cat=all][aria-pressed=true]{background:var(--signal);color:#120703}
 
 .fabs{position:absolute;z-index:500;right:12px;bottom:calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:8px}
@@ -83,6 +84,7 @@ button,a{font:inherit;color:inherit}
 .pin.club i{background:var(--club)}
 .pin.memory i{background:var(--mem)}
 .pin.geumbi i{background:var(--geumbi)}
+.pin.jieun i{background:var(--jieun)}
 .me-dot{width:16px;height:16px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,128,255,.25)}
 
 .sheet,.list{
@@ -130,6 +132,7 @@ button,a{font:inherit;color:inherit}
 .row.club .emo{background:var(--club)}
 .row.memory .emo{background:var(--mem)}
 .row.geumbi .emo{background:var(--geumbi)}
+.row.jieun .emo{background:var(--jieun)}
 .row strong{display:block;font-size:.88rem;font-weight:700;line-height:1.3}
 .row small{display:block;color:var(--mute);font-size:.72rem;margin-top:.12rem}
 .row .m{font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -159,6 +162,7 @@ button,a{font:inherit;color:inherit}
     <button class="chip" type="button" data-cat="club" aria-pressed="false"><i class="sw"></i>클럽</button>
     <button class="chip" type="button" data-cat="memory" aria-pressed="false"><i class="sw"></i>교운 추천</button>
     <button class="chip" type="button" data-cat="geumbi" aria-pressed="false"><i class="sw"></i>금비 추천</button>
+    <button class="chip" type="button" data-cat="jieun" aria-pressed="false"><i class="sw"></i>지은 추천</button>
   </div>
 </header>
 
@@ -201,7 +205,7 @@ button,a{font:inherit;color:inherit}
 (function(){
 /*
   나중에 고치기 쉽게 이 배열만 수정하면 됩니다.
-  cat: hotel | food | club | memory | geumbi
+  cat: hotel | food | club | memory | geumbi | jieun
   호텔·맛집·클럽 좌표는 첨부 CSV 그대로.
   교운 추천 좌표는 Nominatim/OSM으로 지오코딩. approx:true 는 번지까지 못 찾은 대략 위치.
 */
@@ -245,7 +249,16 @@ var PLACES = [
   {cat:'geumbi', name:'AETHER BKK', lat:13.728438, lng:100.536937, note:'루프탑 클럽·하우스, 매일 17:00~02:00, 입장 약 600฿(음료 1잔), 21+, 스마트 캐주얼', links:[{label:'Instagram', href:'https://www.instagram.com/aether_bkk/'}]},
   /* CAVO — Google Maps plus code PHMG+9P Bangkok = 7P52PHMG+9P → 13.733438,100.576813
      Town Hall Sukhumvit 49 / 88/7 Soi 49. Reverse Nominatim lands on the same Soi 49 block (Dental Hospital 88). */
-  {cat:'geumbi', name:'CAVO', lat:13.733438, lng:100.576813, note:'레스토랑+클럽(힙합·R&B), 매일 16:00~03:30, 12/30 QUAVO 라이브', links:[{label:'웹사이트', href:'https://cavogroup.com/'},{label:'Instagram', href:'https://www.instagram.com/cavogroup/'}]}
+  {cat:'geumbi', name:'CAVO', lat:13.733438, lng:100.576813, note:'레스토랑+클럽(힙합·R&B), 매일 16:00~03:30, 12/30 QUAVO 라이브', links:[{label:'웹사이트', href:'https://cavogroup.com/'},{label:'Instagram', href:'https://www.instagram.com/cavogroup/'}]},
+
+  /* Foodland — OSM node 3245774366 Foodland supermarket on Sukhumvit 55 / Eight Thonglor: 13.7306205,100.5816700 */
+  {cat:'jieun', name:'Foodland Supermarket Eight Thonglor', lat:13.7306205, lng:100.5816700, note:'마트·장보기'},
+  /* Tiny Cup Cafe — 411/2 Thong Lo. No OSM POI; venue listing 13.737471,100.583631. Reverse Nominatim: Sukhumvit 55, Khlong Tan Nuea (near Eco Ring). */
+  {cat:'jieun', name:'Tiny Cup Cafe', lat:13.737471, lng:100.583631, note:'카페'},
+  /* Patom Organic Living — OSM node 4805664926, 9/2 Soi Phrom Phak: 13.7386091,100.5790324 */
+  {cat:'jieun', name:'빠톰 오가닉 리빙 (Pathom Organic Living)', lat:13.7386091, lng:100.5790324, note:'정원 카페, 커피 마시러 가볼 만한 곳'},
+  /* Prime Burger Thong Lo — 411/1 Thong Lo. No OSM POI; venue listing 13.737454,100.583679. Reverse Nominatim: Sukhumvit 55 next to Eco Ring, beside Tiny Cup. */
+  {cat:'jieun', name:'Prime Burger Thong Lo', lat:13.737454, lng:100.583679, note:'버거'}
 ];
 
 var CAT = {
@@ -253,7 +266,8 @@ var CAT = {
   food:{label:'맛집', emoji:'🍜'},
   club:{label:'클럽', emoji:'🎧'},
   memory:{label:'교운 추천', emoji:'👍'},
-  geumbi:{label:'금비 추천', emoji:'🐝'}
+  geumbi:{label:'금비 추천', emoji:'🐝'},
+  jieun:{label:'지은 추천', emoji:'☕'}
 };
 
 var map = L.map('map', {zoomControl:false, attributionControl:true, tap:true});
