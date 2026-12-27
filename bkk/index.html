@@ -15,7 +15,7 @@
 @font-face{font-family:'ArchivoJ';src:url(/008/a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
   --bg:#060505;--fg:#F3EFE7;--mute:#9C958B;--rule:rgba(243,239,231,.16);--raise:#121010;
-  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--me:#2F80FF;
+  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--geumbi:#FF4FA3;--me:#2F80FF;
   --f:'ArchivoJ','Helvetica Neue',Arial,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
   color-scheme:dark;
@@ -53,6 +53,7 @@ button,a{font:inherit;color:inherit}
 .chip[data-cat=food] .sw{background:var(--food)}
 .chip[data-cat=club] .sw{background:var(--club)}
 .chip[data-cat=memory] .sw{background:var(--mem)}
+.chip[data-cat=geumbi] .sw{background:var(--geumbi)}
 .chip[data-cat=all][aria-pressed=true]{background:var(--signal);color:#120703}
 
 .fabs{position:absolute;z-index:500;right:12px;bottom:calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:8px}
@@ -81,6 +82,7 @@ button,a{font:inherit;color:inherit}
 .pin.food i{background:var(--food)}
 .pin.club i{background:var(--club)}
 .pin.memory i{background:var(--mem)}
+.pin.geumbi i{background:var(--geumbi)}
 .me-dot{width:16px;height:16px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,128,255,.25)}
 
 .sheet,.list{
@@ -103,6 +105,13 @@ button,a{font:inherit;color:inherit}
 }
 .actions .gmaps{background:var(--signal);color:#120703}
 .actions .grab{background:#00B14F;color:#04140a}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.55rem}
+.links a{
+  display:flex;align-items:center;justify-content:center;min-height:2.85rem;
+  border-radius:12px;text-decoration:none;font-weight:800;font-size:.88rem;
+  border:1px solid var(--rule);background:transparent;color:var(--fg);
+}
+.links a.solo{grid-column:1/-1}
 .close{
   position:absolute;top:10px;right:10px;width:2.5rem;height:2.5rem;border:0;border-radius:50%;
   background:transparent;color:var(--mute);font-size:1.3rem;cursor:pointer;
@@ -120,6 +129,7 @@ button,a{font:inherit;color:inherit}
 .row.food .emo{background:var(--food)}
 .row.club .emo{background:var(--club)}
 .row.memory .emo{background:var(--mem)}
+.row.geumbi .emo{background:var(--geumbi)}
 .row strong{display:block;font-size:.88rem;font-weight:700;line-height:1.3}
 .row small{display:block;color:var(--mute);font-size:.72rem;margin-top:.12rem}
 .row .m{font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -148,6 +158,7 @@ button,a{font:inherit;color:inherit}
     <button class="chip" type="button" data-cat="food" aria-pressed="false"><i class="sw"></i>맛집</button>
     <button class="chip" type="button" data-cat="club" aria-pressed="false"><i class="sw"></i>클럽</button>
     <button class="chip" type="button" data-cat="memory" aria-pressed="false"><i class="sw"></i>교운 추천</button>
+    <button class="chip" type="button" data-cat="geumbi" aria-pressed="false"><i class="sw"></i>금비 추천</button>
   </div>
 </header>
 
@@ -172,6 +183,7 @@ button,a{font:inherit;color:inherit}
     <a class="gmaps" id="gmaps" href="#" target="_blank" rel="noopener">Google 지도로 길찾기</a>
     <a class="grab" id="grab" href="#" target="_blank" rel="noopener">Grab</a>
   </div>
+  <div class="links" id="sheetlinks" hidden></div>
 </section>
 
 <section class="list" id="list" hidden>
@@ -189,7 +201,7 @@ button,a{font:inherit;color:inherit}
 (function(){
 /*
   나중에 고치기 쉽게 이 배열만 수정하면 됩니다.
-  cat: hotel | food | club | memory
+  cat: hotel | food | club | memory | geumbi
   호텔·맛집·클럽 좌표는 첨부 CSV 그대로.
   교운 추천 좌표는 Nominatim/OSM으로 지오코딩. approx:true 는 번지까지 못 찾은 대략 위치.
 */
@@ -226,14 +238,22 @@ var PLACES = [
   /* 215 Sukhumvit Rd, Khlong Tan Nuea — OSM 이란 대사관(공식 주소 215 Sukhumvit / Soi 49/11) */
   {cat:'memory', name:'교운 추천 · 조명 가든 (수쿠빗 215)', lat:13.7374232, lng:100.5764066, note:'215 Sukhumvit Rd · 클롱탄느아'},
   /* APPROX: 8-10 Sukhumvit Rd near Soi 10 — 번지 OSM 없음. 수쿰윗 소이 10이 수쿰윗 로드와 만나는 남쪽 끝 */
-  {cat:'memory', name:'교운 추천 · 클럽 (수쿠빗 8-10)', lat:13.7340033, lng:100.5571277, note:'Sukhumvit Soi 10 입구 · 위치 대략', approx:true}
+  {cat:'memory', name:'교운 추천 · 클럽 (수쿠빗 8-10)', lat:13.7340033, lng:100.5571277, note:'Sukhumvit Soi 10 입구 · 위치 대략', approx:true},
+
+  /* AETHER BKK — Google Plus Code PGHP+9Q Bangkok = 7P52PGHP+9Q → 13.728438,100.536937
+     Nominatim reverse: เซ็นทรัล พาร์ค ออฟฟิศเซส (Central Park Offices), Dusit Central Park */
+  {cat:'geumbi', name:'AETHER BKK', lat:13.728438, lng:100.536937, note:'루프탑 클럽·하우스, 매일 17:00~02:00, 입장 약 600฿(음료 1잔), 21+, 스마트 캐주얼', links:[{label:'Instagram', href:'https://www.instagram.com/aether_bkk/'}]},
+  /* CAVO — Google Maps plus code PHMG+9P Bangkok = 7P52PHMG+9P → 13.733438,100.576813
+     Town Hall Sukhumvit 49 / 88/7 Soi 49. Reverse Nominatim lands on the same Soi 49 block (Dental Hospital 88). */
+  {cat:'geumbi', name:'CAVO', lat:13.733438, lng:100.576813, note:'레스토랑+클럽(힙합·R&B), 매일 16:00~03:30, 12/30 QUAVO 라이브', links:[{label:'웹사이트', href:'https://cavogroup.com/'},{label:'Instagram', href:'https://www.instagram.com/cavogroup/'}]}
 ];
 
 var CAT = {
   hotel:{label:'호텔', emoji:'★'},
   food:{label:'맛집', emoji:'🍜'},
   club:{label:'클럽', emoji:'🎧'},
-  memory:{label:'교운 추천', emoji:'👍'}
+  memory:{label:'교운 추천', emoji:'👍'},
+  geumbi:{label:'금비 추천', emoji:'🐝'}
 };
 
 var map = L.map('map', {zoomControl:false, attributionControl:true, tap:true});
@@ -327,6 +347,17 @@ function openSheet(i){
   }
   document.getElementById('gmaps').href = 'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng;
   document.getElementById('grab').href = grabUrl(p);
+  var linksEl = document.getElementById('sheetlinks');
+  if(p.links && p.links.length){
+    linksEl.hidden = false;
+    linksEl.innerHTML = p.links.map(function(l){
+      var solo = p.links.length===1 ? ' solo' : '';
+      return '<a class="'+solo.trim()+'" href="'+escapeHtml(l.href)+'" target="_blank" rel="noopener">'+escapeHtml(l.label)+'</a>';
+    }).join('');
+  } else {
+    linksEl.hidden = true;
+    linksEl.innerHTML = '';
+  }
   sheet.hidden = false;
   requestAnimationFrame(function(){ sheet.classList.add('open'); });
   map.panTo([p.lat,p.lng], {animate:true});
@@ -417,6 +448,7 @@ document.querySelectorAll('.chip').forEach(function(btn){
   btn.addEventListener('click', function(){
     filter = btn.getAttribute('data-cat');
     document.querySelectorAll('.chip').forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true':'false'); });
+    btn.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
     closeSheet();
     renderMarkers();
     fitVisible();
