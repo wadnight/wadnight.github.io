@@ -6,7 +6,7 @@
 <title>방콕 지도 · J INDUSTRY</title>
 <meta name="description" content="지우의 방콕 개인 지도">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#060505">
+<meta name="theme-color" content="#F7F4EE">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,23 +19,23 @@
 <style>
 @font-face{font-family:'ArchivoJ';src:url(/008/a/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
-  --bg:#060505;--fg:#F3EFE7;--mute:#9C958B;--rule:rgba(243,239,231,.16);--raise:#121010;
-  --signal:#F36229;--hotel:#E23B3B;--food:#F36229;--club:#9B6BFF;--mem:#2FBF71;--geumbi:#FF4FA3;--jieun:#4DB7FF;--sight:#E5A93C;--lounge:#FF3366;--me:#2F80FF;
+  --bg:#F7F4EE;--fg:#1A1612;--mute:#3F3A34;--rule:rgba(26,22,18,.16);--raise:#FFFFFF;
+  --signal:#F36229;--hotel:#C62828;--food:#C2410C;--club:#6D28D9;--mem:#157A45;--geumbi:#BE185D;--jieun:#0369A1;--sight:#8A5A00;--lounge:#BE123C;--me:#1D4ED8;
   --f:'ArchivoJ','Helvetica Neue',Arial,'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
   --peek:9.6rem;
   --sheet-h:9.6rem;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--fg);font-family:var(--f);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button,a{font:inherit;color:inherit}
-#map{position:absolute;inset:0;background:#1a1814}
-.leaflet-container{background:#1a1814;font-family:var(--f)}
-.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(1.12) contrast(1.08) saturate(.8)}
-.leaflet-control-attribution{background:rgba(6,5,5,.78)!important;color:#c8c2b8!important;font-size:10px!important;max-width:62vw;margin-bottom:calc(var(--sheet-h) + 8px)!important}
-.leaflet-control-attribution a{color:#F3EFE7!important}
+#map{position:absolute;inset:0;background:#E8E4DC}
+.leaflet-container{background:#E8E4DC;font-family:var(--f)}
+body[data-tiles=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(1.05) contrast(1.05) saturate(.85)}
+.leaflet-control-attribution{background:rgba(255,255,255,.92)!important;color:#1A1612!important;font-size:10px!important;max-width:62vw;margin-bottom:calc(var(--sheet-h) + 8px)!important}
+.leaflet-control-attribution a{color:#1A1612!important}
 .leaflet-control-zoom{display:none}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(243,98,41,.28)}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#F36229;color:#120703;font-weight:800}
@@ -43,22 +43,23 @@ button,a{font:inherit;color:inherit}
 .top{
   position:absolute;z-index:500;left:0;right:0;top:0;
   padding:calc(8px + var(--safe-t)) 10px 10px;
-  background:linear-gradient(to bottom,rgba(6,5,5,.94),rgba(6,5,5,.78) 72%,rgba(6,5,5,0));
+  background:linear-gradient(to bottom,rgba(247,244,238,.96),rgba(247,244,238,.82) 72%,rgba(247,244,238,0));
   pointer-events:none;
 }
 .brand{display:flex;align-items:center;gap:.55rem;pointer-events:auto;margin:0 2px 6px}
 .brand img{height:11px;width:auto;opacity:.92}
 .brand h1{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .brand span{margin-left:auto;font-size:.68rem;color:var(--mute);font-weight:600}
-.status{pointer-events:none;margin:0 2px 8px;font-size:.72rem;line-height:1.35;color:#E7E1D6;font-weight:650}
+.status{pointer-events:none;margin:0 2px 8px;font-size:.74rem;line-height:1.35;color:#1A1612;font-weight:700}
 .chips{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:0 2px 2px;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   flex:none;display:inline-flex;align-items:center;gap:.28rem;min-height:2.6rem;
   padding:0 .78rem;border:1px solid var(--rule);border-radius:999px;
-  background:rgba(18,16,16,.92);color:var(--mute);font-size:.78rem;font-weight:700;cursor:pointer;
+  background:#FFFFFF;color:#1A1612;font-size:.78rem;font-weight:800;cursor:pointer;
+  box-shadow:0 1px 4px rgba(26,22,18,.12);
 }
-.chip[aria-pressed=true]{border-color:transparent;background:var(--fg);color:#120703}
+.chip[aria-pressed=true]{border-color:transparent;background:#1A1612;color:#FFFFFF}
 .chip .sw{width:.55rem;height:.55rem;border-radius:50%}
 .chip .n{font-variant-numeric:tabular-nums;opacity:.8}
 .chip[data-cat=hotel] .sw{background:var(--hotel)}
@@ -69,11 +70,11 @@ button,a{font:inherit;color:inherit}
 .chip[data-cat=jieun] .sw{background:var(--jieun)}
 .chip[data-cat=sight] .sw{background:var(--sight)}
 .chip[data-cat=lounge] .sw{background:var(--lounge)}
-.chip[data-cat=all][aria-pressed=true]{background:var(--signal);color:#120703}
+.chip[data-cat=all][aria-pressed=true]{background:var(--signal);color:#1A0A04}
 
 .banner{
   position:absolute;z-index:650;left:10px;right:10px;top:calc(118px + var(--safe-t));
-  background:#2A1612;border:1px solid rgba(243,98,41,.45);border-radius:14px;
+  background:#FFF7F2;border:1px solid #C2410C;border-radius:14px;color:#1A1612;
   padding:12px 14px;font-size:.86rem;line-height:1.45;
 }
 .banner strong{display:block;margin-bottom:.2rem}
@@ -83,13 +84,13 @@ button,a{font:inherit;color:inherit}
   position:absolute;z-index:520;left:12px;right:92px;
   bottom:calc(var(--sheet-h) + 12px + var(--safe-b));
   min-height:3.35rem;border:0;border-radius:16px;
-  background:var(--signal);color:#120703;font-size:1.02rem;font-weight:800;
+  background:var(--signal);color:#1A0A04;font-size:1.02rem;font-weight:800;
   box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;
 }
 .fabs{position:absolute;z-index:530;right:8px;bottom:calc(var(--sheet-h) + 12px + var(--safe-b));display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .fab{
   width:4.6rem;min-height:3.35rem;border:0;border-radius:16px;
-  background:rgba(18,16,16,.94);color:var(--fg);box-shadow:0 6px 18px rgba(0,0,0,.35);
+  background:#FFFFFF;color:#1A1612;box-shadow:0 6px 18px rgba(26,22,18,.18);border:1px solid rgba(26,22,18,.12);
   display:grid;place-items:center;cursor:pointer;font-size:.68rem;font-weight:800;line-height:1.15;padding:.3rem .25rem;
   white-space:nowrap;
 }
@@ -115,7 +116,7 @@ button,a{font:inherit;color:inherit}
 .pin .lab{
   position:absolute;left:50%;top:36px;transform:translateX(-50%);
   white-space:nowrap;max-width:9.5rem;overflow:hidden;text-overflow:ellipsis;
-  background:rgba(6,5,5,.86);color:#F3EFE7;border-radius:999px;padding:.12rem .4rem;
+  background:#FFFFFF;color:#1A1612;border:1px solid rgba(26,22,18,.18);border-radius:999px;padding:.12rem .4rem;
   font-size:.62rem;font-weight:700;
 }
 .me-wrap{position:relative;width:22px;height:22px}
@@ -136,7 +137,7 @@ button,a{font:inherit;color:inherit}
 }
 .sheet[data-snap=half]{height:min(52dvh,28rem)}
 .sheet[data-snap=full]{height:calc(100dvh - 108px - var(--safe-t))}
-.handle{width:42px;height:5px;border-radius:99px;background:rgba(243,239,231,.35);margin:2px auto 8px;flex:none;touch-action:none}
+.handle{width:42px;height:5px;border-radius:99px;background:rgba(26,22,18,.28);margin:2px auto 8px;flex:none;touch-action:none}
 .sheethead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex:none}
 .kicker{margin:0;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
 .sheet h2{margin:0;font-size:1.02rem;line-height:1.3;font-weight:800}
@@ -146,7 +147,7 @@ button,a{font:inherit;color:inherit}
   width:100%;padding:.72rem .2rem;border:0;border-bottom:1px solid var(--rule);
   background:none;text-align:left;cursor:pointer;
 }
-.row.on{background:rgba(243,239,231,.06)}
+.row.on{background:#FFF1E8}
 .row .emo{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font-size:.95rem}
 .row.hotel .emo{background:var(--hotel)}
 .row.food .emo{background:var(--food)}
@@ -160,25 +161,25 @@ button,a{font:inherit;color:inherit}
 .row small{display:block;color:var(--mute);font-size:.72rem;margin-top:.12rem}
 .row .m{font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .badge{display:inline-block;margin-left:.3rem;padding:.05rem .35rem;border-radius:999px;font-size:.64rem;font-weight:800}
-.badge.open{background:#1d4d32;color:#b7f0cc}
-.badge.shut{background:#3a2424;color:#f0c2c2}
+.badge.open{background:#E5F6EC;color:#0B3D24}
+.badge.shut{background:#FDECEC;color:#7F1D1D}
 .card{padding:.2rem 0 0}
 .note{margin:.4rem 0 0;color:var(--mute);font-size:.9rem;line-height:1.45}
-.dist{margin:.3rem 0 0;font-size:.82rem;color:var(--signal);font-weight:700}
+.dist{margin:.3rem 0 0;font-size:.82rem;color:#9A3412;font-weight:800}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:12px}
 .actions a,.actions button,.wide{
   display:flex;align-items:center;justify-content:center;min-height:3.05rem;
   border-radius:12px;text-decoration:none;font-weight:800;font-size:.9rem;border:0;cursor:pointer;
 }
-.actions .gmaps,.wide.gmaps{background:var(--signal);color:#120703}
-.actions .grab{background:#00B14F;color:#04140a}
+.actions .gmaps,.wide.gmaps{background:var(--signal);color:#1A0A04}
+.actions .grab{background:#067A38;color:#FFFFFF}
 .actions .copy,.wide.copy{background:transparent;border:1px solid var(--rule);color:var(--fg)}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
 .links a{display:flex;align-items:center;justify-content:center;min-height:2.7rem;border-radius:12px;text-decoration:none;font-weight:800;border:1px solid var(--rule)}
 .links a.solo{grid-column:1/-1}
 .modes{display:flex;gap:.4rem;margin:.55rem 0}
 .modes button{flex:1;min-height:2.6rem;border-radius:999px;border:1px solid var(--rule);background:transparent;font-weight:800}
-.modes button[aria-pressed=true]{background:var(--fg);color:#120703;border-color:transparent}
+.modes button[aria-pressed=true]{background:#1A1612;color:#FFFFFF;border-color:transparent}
 .thai{
   margin-top:10px;padding:14px;border-radius:14px;background:#F3EFE7;color:#1a120c;
   font-size:1.15rem;line-height:1.45;font-weight:700;
@@ -186,17 +187,20 @@ button,a{font:inherit;color:inherit}
 .thai small{display:block;margin-top:.45rem;font-size:.82rem;font-weight:600;color:#5c534c}
 .toast{
   position:absolute;z-index:700;left:50%;bottom:calc(var(--peek) + 78px + var(--safe-b));
-  transform:translateX(-50%);background:rgba(18,16,16,.94);color:var(--fg);
+  transform:translateX(-50%);background:#1A1612;color:#FFFFFF;
   padding:.55rem .85rem;border-radius:999px;font-size:.78rem;font-weight:600;
   opacity:0;pointer-events:none;transition:opacity .2s;
 }
 .toast.show{opacity:1}
 .hint{
   position:absolute;z-index:680;left:12px;right:12px;top:calc(128px + var(--safe-t));
-  background:rgba(18,16,16,.96);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;
+  background:#FFFFFF;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;color:#1A1612;
   font-size:.86rem;line-height:1.45;
 }
-.hint button{margin-top:8px;min-height:2.5rem;padding:0 .8rem;border:0;border-radius:10px;background:var(--fg);color:#120703;font-weight:800}
+.hint button{margin-top:8px;min-height:2.5rem;padding:0 .8rem;border:0;border-radius:10px;background:#1A1612;color:#FFFFFF;font-weight:800}
+.tiles{display:flex;gap:.35rem;pointer-events:auto;margin:6px 2px 0}
+.tiles button{min-height:2.1rem;padding:0 .7rem;border:1px solid var(--rule);border-radius:999px;background:#FFFFFF;color:#1A1612;font-size:.72rem;font-weight:800}
+.tiles button[aria-pressed=true]{background:#1A1612;color:#FFFFFF;border-color:transparent}
 @media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
 </style>
 </head>
@@ -205,12 +209,17 @@ button,a{font:inherit;color:inherit}
 
 <header class="top">
   <div class="brand">
-    <img src="/008/a/lock.svg" alt="J INDUSTRY" width="120" height="11">
+    <img src="/008/a/lock-ink.svg" alt="J INDUSTRY" width="120" height="11">
     <h1>방콕</h1>
     <span id="count"></span>
   </div>
   <p class="status" id="status">위치를 확인하는 중</p>
   <div class="chips" id="chips" role="toolbar" aria-label="분류"></div>
+  <div class="tiles" role="group" aria-label="지도 스타일">
+    <button type="button" data-tiles="bright" aria-pressed="true">밝게</button>
+    <button type="button" data-tiles="dark" aria-pressed="false">어둡게</button>
+    <button type="button" data-tiles="sat" aria-pressed="false">위성</button>
+  </div>
 </header>
 
 <div class="banner" id="locbanner" hidden>
@@ -330,10 +339,34 @@ var CAT = {
 var ORDER = ['all','hotel','food','club','memory','geumbi','jieun','sight','lounge'];
 
 var map = L.map('map', {zoomControl:false, attributionControl:true, tap:true});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
+var baseLayer = null;
+var labelLayer = null;
+function setBasemap(kind){
+  if(baseLayer) map.removeLayer(baseLayer);
+  if(labelLayer){ map.removeLayer(labelLayer); labelLayer=null; }
+  document.body.dataset.tiles = kind;
+  document.querySelectorAll('.tiles button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-tiles')===kind ? 'true' : 'false');
+  });
+  if(kind==='sat'){
+    baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri'
+    }).addTo(map);
+    labelLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: ''
+    }).addTo(map);
+  } else {
+    baseLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      detectRetina: true,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+  }
+}
+document.body.dataset.tiles = 'bright';
+setBasemap('bright');
 map.setView([HOTEL.lat, HOTEL.lng], 16);
 
 var cluster = L.markerClusterGroup({
@@ -355,6 +388,7 @@ var selected = null;
 var mode = 'list';
 var routeMode = 'walking';
 var routeLine = null;
+var routeCasing = null;
 var routeInfo = null;
 var lastRouteAt = 0;
 var lastRouteFrom = null;
@@ -614,11 +648,13 @@ function startLocate(){
   }, {enableHighAccuracy:true, maximumAge:2000, timeout:15000});
 }
 function clearRoute(){
+  if(routeCasing){ map.removeLayer(routeCasing); routeCasing=null; }
   if(routeLine){ map.removeLayer(routeLine); routeLine=null; }
 }
 function drawLine(latlngs, fallback){
   clearRoute();
-  routeLine=L.polyline(latlngs, {color: fallback?'#F3EFE7':'#2F80FF', weight:5, opacity:.9, dashArray: fallback?'8 8':null}).addTo(map);
+  routeCasing=L.polyline(latlngs, {color:'#FFFFFF', weight:10, opacity:1}).addTo(map);
+  routeLine=L.polyline(latlngs, {color:'#1A73E8', weight:5, opacity:1, dashArray: fallback?'8 8':null}).addTo(map);
 }
 function routeUrl(profile){
   var o=origin();
@@ -688,6 +724,11 @@ function startRoute(){
   fetchRoute();
 }
 
+document.querySelector('.tiles').addEventListener('click', function(e){
+  var btn=e.target.closest('button');
+  if(!btn) return;
+  setBasemap(btn.getAttribute('data-tiles'));
+});
 renderChips();
 renderMarkers();
 renderList();
