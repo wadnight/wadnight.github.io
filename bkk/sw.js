@@ -1,5 +1,5 @@
 /* App shell only. Map tiles stay on the network so street names stay current. */
-var CACHE = 'bkk-shell-v3';
+var CACHE = 'bkk-shell-v4';
 var SHELL = [
   '/bkk/',
   '/bkk/index.html',
